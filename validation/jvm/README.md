@@ -1,6 +1,6 @@
 # JVM parity on GitHub Actions
 
-Pushes to `validation/jvm-parity` start [two native jobs](../../.github/workflows/jvm-parity.yml) on Windows and Ubuntu with Temurin 21 and Python 3.12. Check the [Actions runs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions?query=branch%3Avalidation%2Fjvm-parity) for the exact commit. Both jobs must pass. Each verifies a newly generated report against the same fixed payload digest and uploads its own JSON for 14 days. The original Linux evidence and historical validation notes below predate CI. This is a synthetic JVM test only. DSM Editor remains untested.
+Pushes to `validation/jvm-parity` start [two native jobs](../../.github/workflows/jvm-parity.yml) on Windows and Ubuntu with Temurin 21 and Python 3.12. Check the [Actions runs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions?query=branch%3Avalidation%2Fjvm-parity) for the exact commit. Both jobs must pass. Each verifies a newly generated report against the same fixed payload digest and uploads its own JSON for 14 days. [The first successful run](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) matched the original Linux reference on both platforms. This is a synthetic JVM test only. DSM Editor remains untested.
 
 To run from the checkout root without copying the kit, run the following commands in order with Python 3.12 and JDK 21 on PATH. Use a fresh filename outside the repository.
 
@@ -16,13 +16,13 @@ For the standalone launchers, copy this directory outside the checkout first. Th
 
 # Java Pattern × Python parser 離線驗收套件
 
-**2026-12-29 HKT**　Linux 實測通過。原生 Windows 待跑。QRadar DSM Editor 未測試。
+**2026-12-29 HKT**　GitHub Actions 原生 Windows 同 Linux JVM 驗收均通過。QRadar DSM Editor 未測試。
 
 Java 與 Python 在 48 條受支援 held-out 上同樣匹配 25 條，當中 9 條是標記為負例的資料。只有再做欄位語義驗證，才得到 16 條正例全對、32 條負例全拒絕的結果。直接採用 regex 會遺漏這 9 條的拒絕條件。
 
 ## 版本及來源
 
-唯讀核對時，唯一分支 main 和唯一 tag v0.1.0-rc.1 同指 [a4b335be8bdc0fe2820c0c22219d88cf0b3f386c](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c)。未見較新的 JVM 驗證。原有成功的 Actions 只跑 Python 測試、基線、重播和報表。這次結果僅屬外置套件。
+測試鎖定 [rc.1 原始碼](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c)。[分支驗證紀錄](../../docs/VALIDATION.md) 另列 Windows 同 Linux 執行環境、結果及限制。
 
 - [原驗證紀錄](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/v0.1.0-rc.1/docs/VALIDATION.md)
 - [parser 原碼](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/log_parser_lab/core.py) · [原測試](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/tests/test_parser.py) · [CI](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/.github/workflows/checks.yml)
@@ -30,7 +30,7 @@ Java 與 Python 在 48 條受支援 held-out 上同樣匹配 25 條，當中 9 �
 
 ## 執行
 
-套件獨立於 repo。使用現有對應版本目錄，或另取 [固定 commit 的源碼 ZIP](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/archive/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c.zip)，源碼 ZIP 可直接作為參數。解壓**測試套件**至 repo 以外的可寫目錄，從該處執行。程式只使用 Python 3.12+ 標準庫和 Java source-file mode，建議完整 JDK 21。java 在 PATH 上即可，不必另外執行 javac。若設定 PYTHON，值應為單一 Python 執行檔路徑，不含參數。
+如要單獨使用以下啟動腳本，請將整個 validation/jvm 目錄複製到 repo 以外。使用現有對應版本目錄，或另取 [固定 commit 的源碼 ZIP](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/archive/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c.zip)，源碼 ZIP 可直接作為參數。從複製出來的套件目錄執行。程式只使用 Python 3.12+ 標準庫和 Java source-file mode，建議完整 JDK 21。java 在 PATH 上即可，不必另外執行 javac。若設定 PYTHON，值應為單一 Python 執行檔路徑，不含參數。
 
 ### Windows PowerShell
 

@@ -1,4 +1,42 @@
-# Validation — 2026-12-29 HKT
+# Validation
+
+## Windows and Linux JVM results
+
+On 2026-12-29 HKT, [GitHub Actions run 52556681468](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) tested [commit 161f16b](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/161f16b5cc3b99c1ada0c152abbb05cf1e595805) on the JVM validation branch. The [workflow](../.github/workflows/jvm-parity.yml) runs on pushes to `validation/jvm-parity`. The tagged rc.1 snapshot predates these checks.
+
+| Runner | Python | Temurin JVM | Result |
+| --- | --- | --- | --- |
+| [Native Windows](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468/job/162612867768) | 3.12.10 | 21.0.13.1+2-LTS | PASS |
+| [Ubuntu](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468/job/162612868339) | 3.12.16 | 21.0.13.1+2-LTS | PASS |
+
+### What matched
+
+The harness regenerated the restricted drafts from the baseline and two saved model passes. It verified all 10 saved responses without contacting a model. Each pass produced four supported drafts and one correct abstention. AUTH and HOSTILE share a pattern, so the 12 compiled drafts contain three distinct expressions.
+
+Each runner checked 3 × (48 held-out + 8 training + 30 additional boundary cases) = 258 comparisons. The three passes reuse the same inputs. The unsupported case was scored separately. Each pass gave the same held-out results against the [independent expectations](../validation/jvm/expected.json).
+
+| Held-out check per pass | Java | Python |
+| --- | ---: | ---: |
+| Full-line matches | 25/48 | 25/48 |
+| Correct raw captures across those matches | 83/83 | 83/83 |
+| Negative examples matching the expression | 9/32 | 9/32 |
+| Exact positives after semantic validation | 16/16 | 16/16 |
+| Correct typed fields on positives | 52/52 | 52/52 |
+| False positives after semantic validation | 0/32 | 0/32 |
+
+### Why the nine negative matches matter
+
+`Matcher.matches()` and Python `fullmatch()` both allowed two invalid IPv4 addresses, two invalid timestamps, two invalid integers and three invalid hostnames. The [Java test helper](../validation/jvm/PatternProbe.java) applies extra checks after matching. The original [Python parser](../log_parser_lab/core.py) applies its own checks. Both rejected those nine rows. The other 23 negatives failed the lexical match itself. These counts apply only to this synthetic set.
+
+Both jobs verified the same canonical payload SHA-256, excluding environment metadata and time.
+
+`94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d`
+
+The workflow retains each runner's JSON artifact for 14 days. For reproduction, follow the [local instructions](../validation/jvm/README.md) and [acceptance criteria](../validation/jvm/ACCEPTANCE.md). The [original Python workflow](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681234) also passed all four OS and Python combinations.
+
+**Scope.** No real SIEM or QRadar DSM Editor was used. The Java validation helper is separate from the regex and has no deployment role. The original reports and the Python-only CLI describe their own test scope. The later JVM evidence is recorded here.
+
+## Original local validation — 2026-12-29 HKT
 
 Local validation snapshot for v0.1.0-rc.1, performed before GitHub publication. The Actions tab records subsequent GitHub CI.
 

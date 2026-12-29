@@ -1,6 +1,6 @@
 # 驗收標準與實測紀錄
 
-**結論**　2026-12-29 HKT 對固定 rc.1 的外置 Linux 測試通過。JVM 執行了原程式產生的 Java regex。直接將 regex 命中視為接受，會在 32 條 held-out 負例中錯收 9 條（28.125%）。這只描述本組特選測試資料。
+**結論**　2026-12-29 HKT 固定 rc.1 的本機 Linux 測試及 GitHub Actions 原生 Windows、Ubuntu 驗收均通過。JVM 執行了原程式產生的 Java regex。直接將 regex 命中視為接受，會在 32 條 held-out 負例中錯收 9 條（28.125%）。這只描述本組特選測試資料。
 
 ## 各層分開評分
 
@@ -12,7 +12,7 @@
 
 ## 每組分母與實測結果
 
-下表同時是門檻與兩個 Linux 版本的實測值。baseline、model1、model2 各自獨立核對同一批行。
+下表同時是門檻與本機 Linux 及兩個 GitHub Actions 平台的實測值。baseline、model1、model2 各自獨立核對同一批行。
 
 |資料|行數|兩引擎均匹配|原始群組值|格式不符|格式符合但語義拒絕|接受|正例欄位正確|語義誤收|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -38,13 +38,14 @@
 |---|---|---|
 |Linux x86_64，Python 3.12.16，OpenJDK 21.0.13.1|PASS|evidence/linux-py312.json|
 |Linux x86_64，Python 3.13.5，同一 OpenJDK|PASS|evidence/linux-py313.json|
-|Windows 原生 PowerShell / JVM|待測|裝置離線。必須實際執行並產生 Windows 報告|
+|GitHub Actions 原生 Windows，Python 3.12.10，Temurin 21|PASS|[Windows job](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468/job/162612867768)|
+|GitHub Actions Ubuntu，Python 3.12.16，Temurin 21|PASS|[Linux job](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468/job/162612868339)|
 |QRadar DSM Editor / 真實 SIEM|未測試|本次範圍外|
 
-兩次 Linux 驗證使用 GitHub connector 取回並核對 Git blob SHA 的檔案。一次以來源目錄、一次以相同內容在本機建立的單根目錄 ZIP 測試。未下載或測試 GitHub 自動產生的完整 ZIP。兩個 JSON 的 payload 經 Python json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=True) 後計算 SHA-256，排除環境與時間。兩者均為：
+兩次本機 Linux 驗證使用 GitHub connector 取回並核對 Git blob SHA 的檔案。一次以來源目錄、一次以相同內容在本機建立的單根目錄 ZIP 測試。未下載或測試 GitHub 自動產生的完整 ZIP。兩個 JSON 的 payload 經 Python json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=True) 後計算 SHA-256，排除環境與時間。兩者均為：
 
 `94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d`
 
-check.py 重算此值並核對狀態。報告內 payload.observations 的 java.groups、python.groups 是原始 capture，java.parsed、python.parsed 是語義結果。各行的 outcome 和 reason 是預期，errors 是差異。可按 arm、case、subset、id 追查。Windows 需以相同 pins 取得同一 payload，並另核實執行環境，才可稱跨平台通過。
+check.py 重算此值並核對狀態。報告內 payload.observations 的 java.groups、python.groups 是原始 capture，java.parsed、python.parsed 是語義結果。各行的 outcome 和 reason 是預期，errors 是差異。可按 arm、case、subset、id 追查。兩個 CI job 均核對執行環境及上述 payload 雜湊。詳見[跨平台驗證紀錄](../../docs/VALIDATION.md)。
 
 僅限合成資料。沒有證據顯示 DSM Editor 的 regex 設定、擷取群組映射、事件處理或部署結果。不得用這些結果作 DSM 相容性或 production 審批。

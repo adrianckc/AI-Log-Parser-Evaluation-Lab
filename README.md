@@ -2,9 +2,17 @@
 
 [![Offline validation](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml/badge.svg)](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**v0.1.0-rc.1 · public release candidate.** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
+**JVM validation branch · based on [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1).** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
 
 **Can an AI-generated parser draft survive deterministic validation?** The model proposes a data-only specification from labelled synthetic training lines. A bounded grammar compiler, semantic field checks and independently authored held-out positives/negatives validate the draft. The model is never given arbitrary regex execution or SIEM writes.
+
+## JVM results on Windows and Linux
+
+Java `Pattern` and Python `re.fullmatch` agreed on all 48 held-out rows and all 83 captured values. Both matched 25 rows, including **9 of the 32 negative examples**. For example, `999.0.2.1` fits the shape of an IPv4 address but exceeds the octet limit.
+
+The kit's separate Java validator and the original Python parser each accepted all 16 positives with 52 correct fields and rejected all 32 negatives. **IBM QRadar DSM Editor remains untested.**
+
+[Windows and Linux jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) · [Method and results](docs/VALIDATION.md) · [Run the JVM checks locally](validation/jvm/README.md)
 
 ## Reproduce without model or network
 Python 3.12+; standard-library runtime. From this checkout:
@@ -25,7 +33,7 @@ Frozen synthetic matrix: 4 supported case variants (authentication, proxy, DNS, 
 | Review-eligible supported proposals | 4/4 | 8/8 |
 | Exact positive rows | 16/16 | 32/32 |
 | Correct expected fields | 52/52 | 104/104 |
-| False-positive matches | 0/32 | 0/64 |
+| False positives after semantic validation | 0/32 | 0/64 |
 | Unsupported abstention | 1/1 | 2/2 |
 
 Both performed exactly on this test; **no improved accuracy or production success rate demonstrated**. A preceding 10-call run and final 10-call repeat gave identical validated results; final actual latency median 849.13 ms, including model startup. The program replays saved raw synthetic responses without another model call. Separately manufactured malformed, overbroad, arbitrary regex, false mapping and unauthorized-action proposals are rejected by trusted code, not claims of observed model failure.
@@ -38,7 +46,7 @@ python -m log_parser_lab.owned_model_run --output new-model-results.json --repea
 Actual runs used RTX 5090, temperature 0, seed 42, context 4,096, max 550 output tokens, no thinking. The fixture SHA and installed model digest are pinned. [Model evaluation evidence](model-results-final.json) · [Validation](docs/VALIDATION.md).
 
 ## Parser safety and boundaries
-Supported grammar: fixed-order single-space key/value or pipe fields, literal prefix, 1..8 mandatory typed fields, no arbitrary regex or extra method/actions. Bounded input, exact keys/field types/enum choices, full-line match, independent semantic checks (IP address, integer range, calendar timestamp, hostname), deterministic acceptance gate. Unsupported format abstains. Generated **Java-style lexical regex draft** and capture group map are shown only on accepted synthetic evidence; no raw arbitrary regex execution. Python semantic validation is additional; Java and IBM DSM Editor behavior are **not tested**, so verify the draft against approved logs in a separate authorized DSM environment before use.
+Supported grammar: fixed-order single-space key/value or pipe fields, literal prefix, 1..8 mandatory typed fields, no arbitrary regex or extra method/actions. Bounded input, exact keys/field types/enum choices, full-line match, independent semantic checks (IP address, integer range, calendar timestamp, hostname), deterministic acceptance gate. Unsupported format abstains. Generated **Java-style lexical regex draft** and capture group map are shown only on accepted synthetic evidence; no raw arbitrary regex execution. The Java validator runs only in the test kit. A regex match alone does not enforce the parser’s semantic checks. These results give no assurance of DSM compatibility or deployment readiness.
 
 This is not a production parser, complete DSM, SIEM or QID generator. IBM's DSM Editor already assists in regex creation; distinctive value here is reproducible validation, safe grammar, offline model tests and explicit failure evidence. No external endpoint, real QRadar or auto-deployment. [IBM DSM Editor](https://www.ibm.com/docs/en/qradar-on-cloud?topic=qradar-dsm-editor-overview) · [Ollama structured output](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP LLM10:2026](https://genai.owasp.org/llm2026/llm102026-improper-output-handling/). Sources checked 2026-12-29. See [香港繁體中文](README.zh-HK.md). Released under [Apache-2.0](LICENSE). Model weights are not distributed; the referenced model and runtime remain subject to their respective licenses.
 
