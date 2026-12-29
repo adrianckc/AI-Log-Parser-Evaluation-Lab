@@ -1,12 +1,14 @@
-"""Run the standalone kit outside the checkout, with one fresh report per runner."""
+"""Run the kit with an empty report directory outside the checkout, with one fresh report per runner."""
 from hashlib import sha256
-import json
 import os
 from pathlib import Path
 import platform
-import shutil
 import subprocess
 import sys
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check import read_report, verify
 
 
 def main():
@@ -22,18 +24,18 @@ def main():
         if sha256((source / filename).read_bytes()).hexdigest() != digest:
             raise SystemExit("Checksum mismatch: " + filename)
     work = Path(os.environ["RUNNER_TEMP"]).resolve() / "jvm-validation"
-    shutil.copytree(source, work)
-    if list(work.glob("result-*.json")):
-        raise SystemExit("Unexpected pre-existing report")
-    command = (["pwsh", "-NoProfile", "-NonInteractive", "-File", "run.ps1", "-Repo"]
-               if system == "Windows" else ["bash", "run.sh"])
+    work.mkdir()
+    report = work / "result-replay.json"
+    command = (["pwsh", "-NoProfile", "-NonInteractive", "-File", "run.ps1",
+                "-Repo", str(repo), "-OutFile", str(report)]
+               if system == "Windows" else ["bash", "run.sh", str(repo), str(report)])
     subprocess.run(["java", "-version"], check=True)
-    subprocess.run([*command, str(repo)], cwd=work, check=True, timeout=300,
+    subprocess.run(command, cwd=source, check=True, timeout=300,
                    env={**os.environ, "PYTHON": sys.executable})
-    report, = work.glob("result-*.json")
-    subprocess.run([sys.executable, "-I", "-B", str(source / "check.py"), str(report)], check=True)
-    data = json.loads(report.read_bytes())
-    info = data["environment"]
+    data = read_report(report)
+    info = verify(data)
+    if data["commit"] != os.environ["GITHUB_SHA"]:
+        raise SystemExit("Unexpected replay commit")
     if (info["os"] != system or info["python"] != platform.python_version()
             or info["jvm"]["version"].split(".")[0] != "21"):
         raise SystemExit("Unexpected execution environment")

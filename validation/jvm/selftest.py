@@ -4,11 +4,13 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from run import differences, checked, Failure, index_rows, digest, stable
-from check import verify
+from check import verify, verify_platforms, read_report
+from run import default_out
 
 ORACLE = json.loads((ROOT/"expected.json").read_bytes())
 ROWS = {(e["case"], e["id"]):e for e in ORACLE["rows"]}
@@ -61,6 +63,40 @@ class Controls(unittest.TestCase):
     def test_hash_mismatch(self):
         with self.assertRaises(Failure):
             checked(ROOT/"expected.json","0"*64)
+
+    def test_ambiguous_reports(self):
+        with TemporaryDirectory() as td:
+            report = Path(td)/"report.json"
+            for content in ('{"status":"FAIL","status":"PASS"}',
+                            '{"x":{"operational_approval":true,"operational_approval":false}}',
+                            '{"x":NaN}', '{"x":Infinity}'):
+                with self.subTest(content=content):
+                    report.write_text(content, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        read_report(report)
+
+    def test_missing_environment(self):
+        report = read_report(ROOT/"evidence/linux-py312.json")
+        for env in ({}, None, dict(report["environment"], jvm={}),
+                    dict(report["environment"], hkt="2026-12-29T23:50:25Z")):
+            with self.subTest(env=env), self.assertRaises(ValueError):
+                verify(dict(report, environment=env))
+
+    def test_cross_platform_pair(self):
+        linux = {"environment":{"os":"Linux"}, "commit":"one"}
+        win = {"environment":{"os":"Windows"}, "commit":"one"}
+        verify_platforms([linux, win])
+        for envs in ([linux, linux], [win], [win, win], [linux, win, linux],
+                     [linux, dict(win, commit="other")], [linux, dict(win, commit=None)]):
+            with self.subTest(envs=envs), self.assertRaises(ValueError):
+                verify_platforms(envs)
+
+    def test_default_output_stays_outside_source(self):
+        with TemporaryDirectory() as td:
+            folder = Path(td).resolve()
+            repo = folder/"checkout"
+            self.assertEqual(default_out(repo, repo/"kit").parent, folder)
+            self.assertEqual(default_out(repo, folder/"kit").parent, folder/"kit")
 
     def test_recomputed_bad_evidence(self):
         report = json.loads((ROOT/"evidence/linux-py312.json").read_bytes())

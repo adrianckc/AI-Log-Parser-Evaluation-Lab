@@ -1,6 +1,7 @@
-param([Parameter(Mandatory=$true, Position=0)][string]$Repo)
+param([Parameter(Mandatory=$true, Position=0)][string]$Repo, [string]$OutFile)
 $ErrorActionPreference = 'Stop'
-$out = Join-Path $PSScriptRoot ("result-" + [guid]::NewGuid().ToString("N") + ".json")
+$runArgs = @('--repo', $Repo, '--check')
+if ($OutFile) { $runArgs += @('--out', $OutFile) }
 if ($env:PYTHON) {
     $exe = $env:PYTHON
     $opts = @('-I', '-B')
@@ -13,7 +14,5 @@ if ($env:PYTHON) {
 }
 & $exe @opts (Join-Path $PSScriptRoot 'selftest.py')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-& $exe @opts (Join-Path $PSScriptRoot 'run.py') --repo $Repo --out $out
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-& $exe @opts (Join-Path $PSScriptRoot 'check.py') $out
+& $exe @opts (Join-Path $PSScriptRoot 'run.py') @runArgs
 exit $LASTEXITCODE

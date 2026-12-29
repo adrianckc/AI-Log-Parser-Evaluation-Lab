@@ -256,19 +256,26 @@ def run(repo, tmp):
                 summary=stats, observations=rows)
     ok = not any(r["errors"] for r in rows)
     return dict(status="PASS" if ok else "FAIL", dsm="NOT_TESTED", operational_approval=False,
+                commit=os.environ.get("GITHUB_SHA"),
                 environment=dict(os=platform.system(),arch=platform.machine(),python=platform.python_version(),
                                  jvm=jvm, hkt=datetime.now(HKT).isoformat(timespec="seconds")),
                 payload_sha256=digest(stable(body).encode()), payload=body)
+
+
+def default_out(repo, kit=KIT):
+    name = "result-" + platform.system()+"-"+datetime.now(HKT).strftime("%Y%m%d-%H%M%S-%f")+".json"
+    folder = repo.parent if kit.is_relative_to(repo) else kit
+    return folder / name
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo",type=Path,required=True)
     p.add_argument("--out",type=Path,help="new JSON outside the checkout")
+    p.add_argument("--check", action="store_true", help="also verify the saved replay against the reference")
     args = p.parse_args()
     repo = args.repo.resolve(strict=True)
-    name = platform.system()+"-"+datetime.now(HKT).strftime("%Y%m%d-%H%M%S-%f")+".json"
-    out = (args.out or KIT/name).resolve()
+    out = (args.out or default_out(repo)).resolve()
     require(not out.is_relative_to(repo) and not out.exists(), "choose a new output outside the checkout")
     with TemporaryDirectory(prefix="lab-jvm-") as work:
         result = run(repo, Path(work).resolve())
@@ -282,7 +289,12 @@ def main():
         if r["errors"]:
             print(r["arm"],r["case"],r["id"],r["errors"])
     print("Baseline held_out",stable(result["payload"]["summary"]["baseline"]["held_out"]))
-    return 0 if result["status"]=="PASS" else 1
+    if result["status"] != "PASS":
+        return 1
+    if args.check:
+        child_output, _ = child([sys.executable, "-I", "-B", str(KIT/"check.py"), str(out)], KIT)
+        print(*child_output, sep="\n")
+    return 0
 
 
 if __name__ == "__main__":

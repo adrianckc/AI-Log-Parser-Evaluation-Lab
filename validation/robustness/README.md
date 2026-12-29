@@ -6,7 +6,7 @@ Run from the branch root with Python 3.12 and JDK 21. Pick an unused output path
 python -I -B -W error validation/robustness/verify.py --out ../robustness.json
 ```
 
-The [Windows and Linux workflow](../../.github/workflows/jvm-parity.yml) runs this after the [frozen replay](../jvm/README.md). Each runner's 14-day artifact includes a separate `robustness.json` file. Check the commit and OS in the report and the job conclusion. The original 48 held-out inputs and the new generated cases have separate denominators.
+The [Windows and Linux workflow](../../.github/workflows/jvm-parity.yml) runs this after the [frozen replay](../jvm/README.md). Each runner's 14-day artifact includes a separate `robustness.json` file. Before upload, [check_artifacts.py](check_artifacts.py) requires the replay and robustness reports to agree on the current commit, OS, Python and JVM, checks all result totals and both reference digests, and requires all 27 timing cases. Inspect the job conclusion before using an artifact. Failed runs may retain partial files. The original 48 held-out inputs and the new generated cases have separate denominators.
 
 ## What must pass
 

@@ -2,7 +2,7 @@
 
 ## Windows and Linux JVM results
 
-On 2026-12-29 HKT, [GitHub Actions run 52556681468](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) tested [commit 161f16b](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/161f16b5cc3b99c1ada0c152abbb05cf1e595805) on the JVM validation branch. The [workflow](../.github/workflows/jvm-parity.yml) runs on pushes to `validation/jvm-parity`. The tagged rc.1 snapshot predates these checks.
+On 2026-12-29 HKT, [GitHub Actions run 52556681468](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) tested [commit 161f16b](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/161f16b5cc3b99c1ada0c152abbb05cf1e595805) on the JVM validation branch. The [workflow](../.github/workflows/jvm-parity.yml) covers pushes to `validation/jvm-parity` and pull requests targeting `main`. Its `main` push trigger takes effect only once the workflow is present there. The tagged rc.1 snapshot predates these checks.
 
 | Runner | Python | Temurin JVM | Result |
 | --- | --- | --- | --- |
@@ -39,6 +39,14 @@ The workflow retains each runner's JSON artifact for 14 days. For reproduction, 
 ## Additional robustness checks
 
 The [seeded property suite](../validation/robustness/README.md) adds a separate gate for each runner. It compares 12,309 inputs against typed expectations, checks the Python line-length guard separately and records 27 timing cases per engine. See the [branch runs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions?query=branch%3Avalidation%2Fjvm-parity) for results on commits containing this suite. The original run linked above predates these additions.
+
+### Review and reproduction
+
+The first [Windows and Ubuntu property run](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52634389648) on `fa3b5d6` produced 12,309 comparisons and zero differences per runner. All 21 oversized inputs failed the lexical check. A separate Python grammar accepted 1,023 and 1,024 characters and rejected 1,025. Both operating systems returned the same observation digest. The two jobs reused the same synthetic corpus.
+
+For a new commit, verify both native jobs and their commit identifiers. A replay report covers only the frozen matrix. The companion robustness report covers generated cases and timing diagnostics. A successful reference check on two copies of one OS report does not demonstrate cross-platform parity.
+
+The lab pins ten upstream inputs for reproducibility. A change to any pinned file stops replay before comparison. Review the change, update independent expectations where justified and retain the prior evidence before deliberately revising reference digests. This workflow evaluates the frozen contract only.
 
 ## Original local validation — 2026-12-29 HKT
 

@@ -46,6 +46,6 @@
 
 `94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d`
 
-check.py 重算此值並核對狀態。報告內 payload.observations 的 java.groups、python.groups 是原始 capture，java.parsed、python.parsed 是語義結果。各行的 outcome 和 reason 是預期，errors 是差異。可按 arm、case、subset、id 追查。兩個 CI job 均核對執行環境及上述 payload 雜湊。詳見[跨平台驗證紀錄](../../docs/VALIDATION.md)。
+check.py 重算此值並核對狀態，遇到重複 JSON 鍵、空白環境欄位或錯誤時區會拒絕報告。使用 --pair 時必須剛好提交 Windows 和 Linux 各一份報告。如有 commit，兩者必須相同。CI 另外檢查同一 job 的重播與額外測試報告是否對應同一 commit、平台、Python 及 JVM，並核對全部 27 組計時資料。報告內 payload.observations 的 java.groups、python.groups 是原始 capture，java.parsed、python.parsed 是語義結果。各行的 outcome 和 reason 是預期，errors 是差異。可按 arm、case、subset、id 追查。兩個 CI job 均核對執行環境及上述 payload 雜湊。詳見[跨平台驗證紀錄](../../docs/VALIDATION.md)。
 
 僅限合成資料。沒有證據顯示 DSM Editor 的 regex 設定、擷取群組映射、事件處理或部署結果。不得用這些結果作 DSM 相容性或 production 審批。
