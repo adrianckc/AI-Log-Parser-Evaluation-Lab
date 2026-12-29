@@ -28,11 +28,15 @@ jobs:
           java-version: '21'
       - name: Run native launcher and verify the full reference payload
         run: python -I -B validation/jvm/ci.py
+      - name: Verify seeded properties, length boundaries and regex timings
+        run: python -I -B -W error validation/robustness/verify.py --out "${{ runner.temp }}/jvm-validation/robustness.json"
       - name: Save fresh synthetic results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jvm-parity-${{ runner.os }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/jvm-validation/result-*.json
+          path: |
+            ${{ runner.temp }}/jvm-validation/result-*.json
+            ${{ runner.temp }}/jvm-validation/robustness.json
           if-no-files-found: error
           retention-days: 14

@@ -17,6 +17,8 @@ Java 語義驗證器係套件額外提供嘅程式。**未測試 QRadar DSM Edit
 
 [Windows／Linux 執行紀錄](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) · [JVM 重現步驟](validation/jvm/README.md) · [逐項驗收標準](validation/jvm/ACCEPTANCE.md)
 
+[隨機合成測試](validation/robustness/README.md) 會另外檢查 12,288 條生成資料、21 條長輸入同 3 個 Python 長度邊界。兩個平台各自量度 regex 執行時間，結果同原有 held-out 數字分開呈報。
+
 ## 原有模型評估
 
 測試涵蓋 4 個支援案例同 1 個不支援案例。兩輪模型輸出使用同一批 48 條受支援嘅 held-out 資料，合計 104/104 欄位正確、語義驗證後 0/64 負例誤收、2/2 次正確拒絕提出不支援嘅規格。人工 baseline 同樣準確，未能證明模型較好。

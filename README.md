@@ -14,6 +14,8 @@ The kit's separate Java validator and the original Python parser each accepted a
 
 [Windows and Linux jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) · [Method and results](docs/VALIDATION.md) · [Run the JVM checks locally](validation/jvm/README.md)
 
+The [seeded robustness suite](validation/robustness/README.md) checks 12,288 generated inputs, 21 oversized lines and three Python input boundaries. Windows and Linux jobs also report regex timings separately from correctness.
+
 ## Reproduce without model or network
 Python 3.12+; standard-library runtime. From this checkout:
 ```

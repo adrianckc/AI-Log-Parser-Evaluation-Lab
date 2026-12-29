@@ -36,6 +36,10 @@ The workflow retains each runner's JSON artifact for 14 days. For reproduction, 
 
 **Scope.** No real SIEM or QRadar DSM Editor was used. The Java validation helper is separate from the regex and has no deployment role. The original reports and the Python-only CLI describe their own test scope. The later JVM evidence is recorded here.
 
+## Additional robustness checks
+
+The [seeded property suite](../validation/robustness/README.md) adds a separate gate for each runner. It compares 12,309 inputs against typed expectations, checks the Python line-length guard separately and records 27 timing cases per engine. See the [branch runs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions?query=branch%3Avalidation%2Fjvm-parity) for results on commits containing this suite. The original run linked above predates these additions.
+
 ## Original local validation — 2026-12-29 HKT
 
 Local validation snapshot for v0.1.0-rc.1, performed before GitHub publication. The Actions tab records subsequent GitHub CI.
