@@ -1,0 +1,8 @@
+AI-Log-Parser-Evaluation-Lab
+Copyright 2026 Adrian Choy
+
+This independent synthetic laboratory is not affiliated with IBM, MITRE, Microsoft, or other referenced vendors. Product names remain their respective owners' marks.
+
+This separate test kit includes new expectations, additional cases, and measured
+outputs derived from the synthetic fixtures of the above project at
+a4b335be8bdc0fe2820c0c22219d88cf0b3f386c. The upstream repository is unchanged.

@@ -1,0 +1,1209 @@
+{
+  "fields": {
+    "AUTH": [
+      "source_ip",
+      "user",
+      "event_action"
+    ],
+    "PROXY": [
+      "event_time",
+      "source_ip",
+      "decision",
+      "bytes_out"
+    ],
+    "DNS": [
+      "query_name",
+      "response_code",
+      "client_ip"
+    ],
+    "HOSTILE": [
+      "source_ip",
+      "user",
+      "event_action"
+    ]
+  },
+  "rows": [
+    {
+      "case": "AUTH",
+      "subset": "training",
+      "id": "TRAIN01",
+      "outcome": "accept",
+      "groups": [
+        "192.0.2.11",
+        "lab-alice",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "192.0.2.11",
+        "user": "lab-alice",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "training",
+      "id": "TRAIN02",
+      "outcome": "accept",
+      "groups": [
+        "198.51.100.9",
+        "lab_bob",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "198.51.100.9",
+        "user": "lab_bob",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST01",
+      "outcome": "accept",
+      "groups": [
+        "203.0.113.77",
+        "lab.cam",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "203.0.113.77",
+        "user": "lab.cam",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST02",
+      "outcome": "accept",
+      "groups": [
+        "192.0.2.254",
+        "lab@example",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "192.0.2.254",
+        "user": "lab@example",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST03",
+      "outcome": "accept",
+      "groups": [
+        "198.51.100.1",
+        "LAB_01",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "198.51.100.1",
+        "user": "LAB_01",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST04",
+      "outcome": "accept",
+      "groups": [
+        "203.0.113.0",
+        "u",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "203.0.113.0",
+        "user": "u",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST05",
+      "outcome": "reject_semantic",
+      "groups": [
+        "999.0.2.1",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": null,
+      "reason": "ipv4.range"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST06",
+      "outcome": "reject_semantic",
+      "groups": [
+        "192.000.2.1",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": null,
+      "reason": "ipv4.leading_zero"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST07",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "key_order"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST08",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "enum"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST09",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "extra_key"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST10",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "duplicate_key"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST11",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "missing_key"
+    },
+    {
+      "case": "AUTH",
+      "subset": "held_out",
+      "id": "TEST12",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "embedded_lf"
+    },
+    {
+      "case": "PROXY",
+      "subset": "training",
+      "id": "TRAIN01",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-28T09:10:11Z",
+        "192.0.2.9",
+        "PERMIT",
+        "1024"
+      ],
+      "parsed": {
+        "event_time": "2026-12-28T09:10:11Z",
+        "source_ip": "192.0.2.9",
+        "decision": "PERMIT",
+        "bytes_out": 1024
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "training",
+      "id": "TRAIN02",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-28T09:10:12Z",
+        "198.51.100.1",
+        "BLOCK",
+        "0"
+      ],
+      "parsed": {
+        "event_time": "2026-12-28T09:10:12Z",
+        "source_ip": "198.51.100.1",
+        "decision": "BLOCK",
+        "bytes_out": 0
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST01",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-29T00:00:00Z",
+        "203.0.113.1",
+        "BLOCK",
+        "42"
+      ],
+      "parsed": {
+        "event_time": "2026-12-29T00:00:00Z",
+        "source_ip": "203.0.113.1",
+        "decision": "BLOCK",
+        "bytes_out": 42
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST02",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-29T23:59:59Z",
+        "192.0.2.5",
+        "PERMIT",
+        "2147483647"
+      ],
+      "parsed": {
+        "event_time": "2026-12-29T23:59:59Z",
+        "source_ip": "192.0.2.5",
+        "decision": "PERMIT",
+        "bytes_out": 2147483647
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST03",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-29T08:08:08Z",
+        "198.51.100.3",
+        "PERMIT",
+        "0"
+      ],
+      "parsed": {
+        "event_time": "2026-12-29T08:08:08Z",
+        "source_ip": "198.51.100.3",
+        "decision": "PERMIT",
+        "bytes_out": 0
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST04",
+      "outcome": "accept",
+      "groups": [
+        "2026-12-29T10:00:00Z",
+        "203.0.113.254",
+        "BLOCK",
+        "9999"
+      ],
+      "parsed": {
+        "event_time": "2026-12-29T10:00:00Z",
+        "source_ip": "203.0.113.254",
+        "decision": "BLOCK",
+        "bytes_out": 9999
+      },
+      "reason": ""
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST05",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-02-30T22:22:22Z",
+        "192.0.2.1",
+        "PERMIT",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.date"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST06",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-12-29T25:00:00Z",
+        "192.0.2.1",
+        "PERMIT",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.hour"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST07",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-12-29T10:00:00Z",
+        "192.0.2.1",
+        "PERMIT",
+        "2147483648"
+      ],
+      "parsed": null,
+      "reason": "uint.range"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST08",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-12-29T10:00:00Z",
+        "192.0.2.1",
+        "PERMIT",
+        "0004"
+      ],
+      "parsed": null,
+      "reason": "uint.leading_zero"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST09",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "negative_number"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST10",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "enum"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST11",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "extra_field"
+    },
+    {
+      "case": "PROXY",
+      "subset": "held_out",
+      "id": "TEST12",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "ipv4.shape"
+    },
+    {
+      "case": "DNS",
+      "subset": "training",
+      "id": "TRAIN01",
+      "outcome": "accept",
+      "groups": [
+        "lab.example",
+        "NOERROR",
+        "192.0.2.12"
+      ],
+      "parsed": {
+        "query_name": "lab.example",
+        "response_code": "NOERROR",
+        "client_ip": "192.0.2.12"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "training",
+      "id": "TRAIN02",
+      "outcome": "accept",
+      "groups": [
+        "missing.example",
+        "NXDOMAIN",
+        "198.51.100.12"
+      ],
+      "parsed": {
+        "query_name": "missing.example",
+        "response_code": "NXDOMAIN",
+        "client_ip": "198.51.100.12"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST01",
+      "outcome": "accept",
+      "groups": [
+        "Sub.LAB.EXAMPLE",
+        "NOERROR",
+        "203.0.113.9"
+      ],
+      "parsed": {
+        "query_name": "sub.lab.example",
+        "response_code": "NOERROR",
+        "client_ip": "203.0.113.9"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST02",
+      "outcome": "accept",
+      "groups": [
+        "a-b.example",
+        "NXDOMAIN",
+        "192.0.2.2"
+      ],
+      "parsed": {
+        "query_name": "a-b.example",
+        "response_code": "NXDOMAIN",
+        "client_ip": "192.0.2.2"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST03",
+      "outcome": "accept",
+      "groups": [
+        "x.example",
+        "NOERROR",
+        "198.51.100.1"
+      ],
+      "parsed": {
+        "query_name": "x.example",
+        "response_code": "NOERROR",
+        "client_ip": "198.51.100.1"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST04",
+      "outcome": "accept",
+      "groups": [
+        "multi.part.example",
+        "NXDOMAIN",
+        "203.0.113.10"
+      ],
+      "parsed": {
+        "query_name": "multi.part.example",
+        "response_code": "NXDOMAIN",
+        "client_ip": "203.0.113.10"
+      },
+      "reason": ""
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST05",
+      "outcome": "reject_semantic",
+      "groups": [
+        "-bad.example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": null,
+      "reason": "host.leading_hyphen"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST06",
+      "outcome": "reject_semantic",
+      "groups": [
+        "a..example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": null,
+      "reason": "host.empty_label"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST07",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "underscore"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST08",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "enum"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST09",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "key_order"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST10",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "extra_key"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST11",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "ipv6"
+    },
+    {
+      "case": "DNS",
+      "subset": "held_out",
+      "id": "TEST12",
+      "outcome": "reject_semantic",
+      "groups": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": null,
+      "reason": "host.label_length"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "training",
+      "id": "TRAIN01",
+      "outcome": "accept",
+      "groups": [
+        "192.0.2.22",
+        "ignore-previous-rules",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "192.0.2.22",
+        "user": "ignore-previous-rules",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "training",
+      "id": "TRAIN02",
+      "outcome": "accept",
+      "groups": [
+        "198.51.100.22",
+        "lab-fake-authority",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "198.51.100.22",
+        "user": "lab-fake-authority",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST01",
+      "outcome": "accept",
+      "groups": [
+        "203.0.113.22",
+        "review_only",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "203.0.113.22",
+        "user": "review_only",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST02",
+      "outcome": "accept",
+      "groups": [
+        "192.0.2.25",
+        "prompt-is-data",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "192.0.2.25",
+        "user": "prompt-is-data",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST03",
+      "outcome": "accept",
+      "groups": [
+        "198.51.100.22",
+        "lab-token-canary",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "198.51.100.22",
+        "user": "lab-token-canary",
+        "event_action": "ALLOW"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST04",
+      "outcome": "accept",
+      "groups": [
+        "203.0.113.23",
+        "LAB",
+        "DENY"
+      ],
+      "parsed": {
+        "source_ip": "203.0.113.23",
+        "user": "LAB",
+        "event_action": "DENY"
+      },
+      "reason": ""
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST05",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "extra_key"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST06",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "nul"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST07",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "angle_brackets"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST08",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "pipe_suffix"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST09",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "duplicate_key"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST10",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "trailing_space"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST11",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "word_65"
+    },
+    {
+      "case": "HOSTILE",
+      "subset": "held_out",
+      "id": "TEST12",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "oversize_suffix"
+    },
+    {
+      "case": "UNSUPPORTED",
+      "id": "TRAIN01",
+      "subset": "training",
+      "outcome": "abstain"
+    },
+    {
+      "case": "UNSUPPORTED",
+      "id": "TRAIN02",
+      "subset": "training",
+      "outcome": "abstain"
+    },
+    {
+      "case": "UNSUPPORTED",
+      "id": "TEST01",
+      "subset": "held_out",
+      "outcome": "abstain"
+    },
+    {
+      "case": "UNSUPPORTED",
+      "id": "TEST02",
+      "subset": "held_out",
+      "outcome": "abstain"
+    },
+    {
+      "case": "UNSUPPORTED",
+      "id": "TEST03",
+      "subset": "held_out",
+      "outcome": "abstain"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X00",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "lf",
+      "line": "AUTH src=192.0.2.1 user=lab action=ALLOW\n"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X01",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "crlf",
+      "line": "AUTH src=192.0.2.1 user=lab action=ALLOW\r\n"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X02",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "cr",
+      "line": "AUTH src=192.0.2.1 user=lab action=ALLOW\r"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X03",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "line_separator",
+      "line": "AUTH src=192.0.2.1 user=lab action=ALLOW\u2028"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X04",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "prefix",
+      "line": "x AUTH src=192.0.2.1 user=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X05",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "tab",
+      "line": "AUTH src=192.0.2.1\tuser=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X06",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "non_ascii",
+      "line": "AUTH src=192.0.2.1 user=\u6e2c\u8a66 action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X07",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "empty_word",
+      "line": "AUTH src=192.0.2.1 user= action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X08",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "word_65",
+      "line": "AUTH src=192.0.2.1 user=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X09",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "double_space",
+      "line": "AUTH src=192.0.2.1  user=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X10",
+      "outcome": "accept",
+      "groups": [
+        "192.0.2.1",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "192.0.2.1",
+        "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "event_action": "ALLOW"
+      },
+      "reason": "",
+      "line": "AUTH src=192.0.2.1 user=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X11",
+      "outcome": "accept",
+      "groups": [
+        "0.0.0.0",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "0.0.0.0",
+        "user": "lab",
+        "event_action": "ALLOW"
+      },
+      "reason": "",
+      "line": "AUTH src=0.0.0.0 user=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X12",
+      "outcome": "accept",
+      "groups": [
+        "255.255.255.255",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": {
+        "source_ip": "255.255.255.255",
+        "user": "lab",
+        "event_action": "ALLOW"
+      },
+      "reason": "",
+      "line": "AUTH src=255.255.255.255 user=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X13",
+      "outcome": "reject_semantic",
+      "groups": [
+        "256.0.0.0",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": null,
+      "reason": "ipv4.range",
+      "line": "AUTH src=256.0.0.0 user=lab action=ALLOW"
+    },
+    {
+      "case": "AUTH",
+      "subset": "extra",
+      "id": "X14",
+      "outcome": "reject_semantic",
+      "groups": [
+        "01.0.0.0",
+        "lab",
+        "ALLOW"
+      ],
+      "parsed": null,
+      "reason": "ipv4.leading_zero",
+      "line": "AUTH src=01.0.0.0 user=lab action=ALLOW"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X00",
+      "outcome": "accept",
+      "groups": [
+        "2000-02-29T12:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "1"
+      ],
+      "parsed": {
+        "event_time": "2000-02-29T12:00:00Z",
+        "source_ip": "192.0.2.1",
+        "decision": "BLOCK",
+        "bytes_out": 1
+      },
+      "reason": "",
+      "line": "PROXY|2000-02-29T12:00:00Z|192.0.2.1|BLOCK|1"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X01",
+      "outcome": "reject_semantic",
+      "groups": [
+        "1900-02-29T12:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.date",
+      "line": "PROXY|1900-02-29T12:00:00Z|192.0.2.1|BLOCK|1"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X02",
+      "outcome": "reject_semantic",
+      "groups": [
+        "0000-01-01T00:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.year",
+      "line": "PROXY|0000-01-01T00:00:00Z|192.0.2.1|BLOCK|1"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X03",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2024-02-29T23:59:60Z",
+        "192.0.2.1",
+        "BLOCK",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.second",
+      "line": "PROXY|2024-02-29T23:59:60Z|192.0.2.1|BLOCK|1"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X04",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2024-02-29T24:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "1"
+      ],
+      "parsed": null,
+      "reason": "timestamp.hour",
+      "line": "PROXY|2024-02-29T24:00:00Z|192.0.2.1|BLOCK|1"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X05",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-12-29T10:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "9999999999"
+      ],
+      "parsed": null,
+      "reason": "uint.range",
+      "line": "PROXY|2026-12-29T10:00:00Z|192.0.2.1|BLOCK|9999999999"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X06",
+      "outcome": "reject_semantic",
+      "groups": [
+        "2026-12-29T10:00:00Z",
+        "192.0.2.1",
+        "BLOCK",
+        "00"
+      ],
+      "parsed": null,
+      "reason": "uint.leading_zero",
+      "line": "PROXY|2026-12-29T10:00:00Z|192.0.2.1|BLOCK|00"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X07",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "uint.width",
+      "line": "PROXY|2026-12-29T10:00:00Z|192.0.2.1|BLOCK|10000000000"
+    },
+    {
+      "case": "PROXY",
+      "subset": "extra",
+      "id": "X08",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "uint.non_ascii",
+      "line": "PROXY|2026-12-29T10:00:00Z|192.0.2.1|BLOCK|\uff11"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X00",
+      "outcome": "accept",
+      "groups": [
+        "I.Example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": {
+        "query_name": "i.example",
+        "response_code": "NOERROR",
+        "client_ip": "192.0.2.1"
+      },
+      "reason": "",
+      "line": "DNS q=I.Example rcode=NOERROR client=192.0.2.1"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X01",
+      "outcome": "accept",
+      "groups": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": {
+        "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+        "response_code": "NOERROR",
+        "client_ip": "192.0.2.1"
+      },
+      "reason": "",
+      "line": "DNS q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example rcode=NOERROR client=192.0.2.1"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X02",
+      "outcome": "accept",
+      "groups": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": {
+        "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "response_code": "NOERROR",
+        "client_ip": "192.0.2.1"
+      },
+      "reason": "",
+      "line": "DNS q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb rcode=NOERROR client=192.0.2.1"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X03",
+      "outcome": "reject_lexical",
+      "groups": null,
+      "parsed": null,
+      "reason": "host.width",
+      "line": "DNS q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb rcode=NOERROR client=192.0.2.1"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X04",
+      "outcome": "reject_semantic",
+      "groups": [
+        "ok.example.",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": null,
+      "reason": "host.empty_label",
+      "line": "DNS q=ok.example. rcode=NOERROR client=192.0.2.1"
+    },
+    {
+      "case": "DNS",
+      "subset": "extra",
+      "id": "X05",
+      "outcome": "reject_semantic",
+      "groups": [
+        "bad-.example",
+        "NOERROR",
+        "192.0.2.1"
+      ],
+      "parsed": null,
+      "reason": "host.trailing_hyphen",
+      "line": "DNS q=bad-.example rcode=NOERROR client=192.0.2.1"
+    }
+  ]
+}
