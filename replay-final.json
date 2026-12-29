@@ -1,0 +1,27 @@
+{
+  "fixture_sha256": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+  "network_used": false,
+  "summary": {
+    "attempted_proposals": 10,
+    "correct_abstentions": 2,
+    "operational_approvals": 0,
+    "rejected_or_unavailable": 0,
+    "scored_rows_only": {
+      "correct_fields": 104,
+      "exact_positive_pct": 100.0,
+      "expected_fields": 104,
+      "false_positive_matches": 0,
+      "false_positive_pct": 0.0,
+      "field_accuracy_pct": 100.0,
+      "negative_cases": 64,
+      "positive_cases": 32,
+      "positive_exact": 32,
+      "positive_matches": 32
+    },
+    "scored_supported_attempts": 8,
+    "supported_attempts": 8,
+    "supported_review_drafts": 8,
+    "unsupported_attempts": 2
+  },
+  "verified_rows": 10
+}

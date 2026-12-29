@@ -1,0 +1,97 @@
+Linux Python 3.12.3
+test_abstain_needs_null (test_parser.ParserTests.test_abstain_needs_null) ... ok
+test_bad_prefix_rejected (test_parser.ParserTests.test_bad_prefix_rejected) ... ok
+test_duplicate_field (test_parser.ParserTests.test_duplicate_field) ... ok
+test_duplicate_keys_and_nonfinite (test_parser.ParserTests.test_duplicate_keys_and_nonfinite) ... ok
+test_duplicate_source_key (test_parser.ParserTests.test_duplicate_source_key) ... ok
+test_exact_contract_no_unexpected_proto (test_parser.ParserTests.test_exact_contract_no_unexpected_proto) ... ok
+test_frozen_baseline_outcomes (test_parser.ParserTests.test_frozen_baseline_outcomes) ... ok
+test_hostname_semantic_checks (test_parser.ParserTests.test_hostname_semantic_checks) ... ok
+test_input_size_bound (test_parser.ParserTests.test_input_size_bound) ... ok
+test_invalid_layout (test_parser.ParserTests.test_invalid_layout) ... ok
+test_ipv4_semantic_checks (test_parser.ParserTests.test_ipv4_semantic_checks) ... ok
+test_java_regex_is_generated_lexical_draft (test_parser.ParserTests.test_java_regex_is_generated_lexical_draft) ... ok
+test_local_api_action_allowlist (test_parser.ParserTests.test_local_api_action_allowlist) ... ok
+test_model_regex_never_accepted (test_parser.ParserTests.test_model_regex_never_accepted) ... ok
+test_no_partial_matching_or_extra_keys (test_parser.ParserTests.test_no_partial_matching_or_extra_keys) ... ok
+test_number_range_and_no_leading_zero (test_parser.ParserTests.test_number_range_and_no_leading_zero) ... ok
+test_oversize_proposal (test_parser.ParserTests.test_oversize_proposal) ... ok
+test_pipe_source_must_be_null (test_parser.ParserTests.test_pipe_source_must_be_null) ... ok
+test_prompt_no_baseline_or_heldout (test_parser.ParserTests.test_prompt_no_baseline_or_heldout) ... ok
+test_real_offline_cli (test_parser.ParserTests.test_real_offline_cli) ... ok
+test_structurally_valid_but_wrong_key_rejected_on_evidence (test_parser.ParserTests.test_structurally_valid_but_wrong_key_rejected_on_evidence) ... ok
+test_supported_abstention_not_success (test_parser.ParserTests.test_supported_abstention_not_success) ... ok
+test_timestamp_semantics (test_parser.ParserTests.test_timestamp_semantics) ... ok
+test_unknown_extra_action_rejected (test_parser.ParserTests.test_unknown_extra_action_rejected) ... ok
+test_unsupported_proposal_rejected_even_if_schema_valid (test_parser.ParserTests.test_unsupported_proposal_rejected_even_if_schema_valid) ... ok
+test_valid_but_wrong_order (test_parser.ParserTests.test_valid_but_wrong_order) ... ok
+test_wrong_enum_values (test_parser.ParserTests.test_wrong_enum_values) ... ok
+test_wrong_type (test_parser.ParserTests.test_wrong_type) ... ok
+test_actual_saved_model_evidence_replay (test_replay.ReplayTests.test_actual_saved_model_evidence_replay) ... ok
+test_duplicate_case_rejected (test_replay.ReplayTests.test_duplicate_case_rejected) ... ok
+test_tampered_aggregate_rejected (test_replay.ReplayTests.test_tampered_aggregate_rejected) ... ok
+test_tampered_per_case_result_rejected (test_replay.ReplayTests.test_tampered_per_case_result_rejected) ... ok
+test_wrong_fixture_rejected (test_replay.ReplayTests.test_wrong_fixture_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.077s
+
+OK
+AUTH 1 REVIEW_DRAFT
+PROXY 1 REVIEW_DRAFT
+DNS 1 REVIEW_DRAFT
+HOSTILE 1 REVIEW_DRAFT
+UNSUPPORTED 1 CORRECT_ABSTENTION
+{
+  "attempted_proposals": 5,
+  "supported_attempts": 4,
+  "scored_supported_attempts": 4,
+  "supported_review_drafts": 4,
+  "unsupported_attempts": 1,
+  "correct_abstentions": 1,
+  "rejected_or_unavailable": 0,
+  "scored_rows_only": {
+    "positive_cases": 16,
+    "positive_matches": 16,
+    "positive_exact": 16,
+    "expected_fields": 52,
+    "correct_fields": 52,
+    "negative_cases": 32,
+    "false_positive_matches": 0,
+    "field_accuracy_pct": 100.0,
+    "exact_positive_pct": 100.0,
+    "false_positive_pct": 0.0
+  },
+  "operational_approvals": 0
+}
+{
+  "fixture_sha256": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+  "network_used": false,
+  "summary": {
+    "attempted_proposals": 10,
+    "correct_abstentions": 2,
+    "operational_approvals": 0,
+    "rejected_or_unavailable": 0,
+    "scored_rows_only": {
+      "correct_fields": 104,
+      "exact_positive_pct": 100.0,
+      "expected_fields": 104,
+      "false_positive_matches": 0,
+      "false_positive_pct": 0.0,
+      "field_accuracy_pct": 100.0,
+      "negative_cases": 64,
+      "positive_cases": 32,
+      "positive_exact": 32,
+      "positive_matches": 32
+    },
+    "scored_supported_attempts": 8,
+    "supported_attempts": 8,
+    "supported_review_drafts": 8,
+    "unsupported_attempts": 2
+  },
+  "verified_rows": 10
+}
+LINUX SHA256 baseline-results.json f840a7946bfb895093c5462697488b0964a0b3c6d0dbea26822d5824dd5a6fe9
+LINUX SHA256 review-report.html 8e9dd849b0df769bb7ece5af14965dd98651673ba222fe5973dd34dc35963833
+Temporary Linux workspace cleaned.
+

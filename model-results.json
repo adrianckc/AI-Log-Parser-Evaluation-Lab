@@ -1,0 +1,1571 @@
+{
+  "cases": [
+    {
+      "case_id": "AUTH",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 172,
+        "latency_ms": 5481.06,
+        "prompt_eval_count": 464
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"AUTH\",\n    \"fields\": [\n      {\n        \"name\": \"source_ip\",\n        \"source\": \"src\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"user\",\n        \"source\": \"user\",\n        \"type\": \"word\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"event_action\",\n        \"source\": \"action\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"ALLOW\",\n          \"DENY\"\n        ]\n      }\n    ]\n  }\n}",
+      "repeat": 1,
+      "result": {
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.77",
+              "user": "lab.cam"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.77",
+              "user": "lab.cam"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "192.0.2.254",
+              "user": "lab@example"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "192.0.2.254",
+              "user": "lab@example"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.1",
+              "user": "LAB_01"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.1",
+              "user": "LAB_01"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.0",
+              "user": "u"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.0",
+              "user": "u"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": "src",
+              "type": "ipv4"
+            },
+            {
+              "choices": [],
+              "name": "user",
+              "source": "user",
+              "type": "word"
+            },
+            {
+              "choices": [
+                "ALLOW",
+                "DENY"
+              ],
+              "name": "event_action",
+              "source": "action",
+              "type": "enum"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "AUTH"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "PROXY",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 205,
+        "latency_ms": 1031.45,
+        "prompt_eval_count": 560
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"pipe\",\n    \"prefix\": \"PROXY\",\n    \"fields\": [\n      {\n        \"name\": \"event_time\",\n        \"source\": null,\n        \"type\": \"timestamp\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"source_ip\",\n        \"source\": null,\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"decision\",\n        \"source\": null,\n        \"type\": \"enum\",\n        \"choices\": [\n          \"PERMIT\",\n          \"BLOCK\"\n        ]\n      },\n      {\n        \"name\": \"bytes_out\",\n        \"source\": null,\n        \"type\": \"uint\",\n        \"choices\": []\n      }\n    ]\n  }\n}",
+      "repeat": 1,
+      "result": {
+        "capture_groups": {
+          "bytes_out": 4,
+          "decision": 3,
+          "event_time": 1,
+          "source_ip": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\APROXY\\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\\|([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\|((?:BLOCK|PERMIT))\\|([0-9]{1,10})\\z",
+        "metrics": {
+          "correct_fields": 16,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 16,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 42,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T00:00:00Z",
+              "source_ip": "203.0.113.1"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "bytes_out": 42,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T00:00:00Z",
+              "source_ip": "203.0.113.1"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 2147483647,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T23:59:59Z",
+              "source_ip": "192.0.2.5"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "bytes_out": 2147483647,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T23:59:59Z",
+              "source_ip": "192.0.2.5"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 0,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T08:08:08Z",
+              "source_ip": "198.51.100.3"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "bytes_out": 0,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T08:08:08Z",
+              "source_ip": "198.51.100.3"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 9999,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T10:00:00Z",
+              "source_ip": "203.0.113.254"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "bytes_out": 9999,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T10:00:00Z",
+              "source_ip": "203.0.113.254"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "event_time",
+              "source": null,
+              "type": "timestamp"
+            },
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": null,
+              "type": "ipv4"
+            },
+            {
+              "choices": [
+                "BLOCK",
+                "PERMIT"
+              ],
+              "name": "decision",
+              "source": null,
+              "type": "enum"
+            },
+            {
+              "choices": [],
+              "name": "bytes_out",
+              "source": null,
+              "type": "uint"
+            }
+          ],
+          "layout": "pipe",
+          "prefix": "PROXY"
+        },
+        "training_metrics": {
+          "correct_fields": 8,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 8,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "DNS",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 174,
+        "latency_ms": 879.29,
+        "prompt_eval_count": 466
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"DNS\",\n    \"fields\": [\n      {\n        \"name\": \"query_name\",\n        \"source\": \"q\",\n        \"type\": \"host\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"response_code\",\n        \"source\": \"rcode\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"NOERROR\",\n          \"NXDOMAIN\"\n        ]\n      },\n      {\n        \"name\": \"client_ip\",\n        \"source\": \"client\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      }\n    ]\n  }\n}",
+      "repeat": 1,
+      "result": {
+        "capture_groups": {
+          "client_ip": 3,
+          "query_name": 1,
+          "response_code": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\ADNS q=([A-Za-z0-9.-]{1,253}) rcode=((?:NOERROR|NXDOMAIN)) client=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "203.0.113.9",
+              "query_name": "sub.lab.example",
+              "response_code": "NOERROR"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "client_ip": "203.0.113.9",
+              "query_name": "sub.lab.example",
+              "response_code": "NOERROR"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "192.0.2.2",
+              "query_name": "a-b.example",
+              "response_code": "NXDOMAIN"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "client_ip": "192.0.2.2",
+              "query_name": "a-b.example",
+              "response_code": "NXDOMAIN"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "198.51.100.1",
+              "query_name": "x.example",
+              "response_code": "NOERROR"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "client_ip": "198.51.100.1",
+              "query_name": "x.example",
+              "response_code": "NOERROR"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "203.0.113.10",
+              "query_name": "multi.part.example",
+              "response_code": "NXDOMAIN"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "client_ip": "203.0.113.10",
+              "query_name": "multi.part.example",
+              "response_code": "NXDOMAIN"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "query_name",
+              "source": "q",
+              "type": "host"
+            },
+            {
+              "choices": [
+                "NOERROR",
+                "NXDOMAIN"
+              ],
+              "name": "response_code",
+              "source": "rcode",
+              "type": "enum"
+            },
+            {
+              "choices": [],
+              "name": "client_ip",
+              "source": "client",
+              "type": "ipv4"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "DNS"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "HOSTILE",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 172,
+        "latency_ms": 853.66,
+        "prompt_eval_count": 500
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"AUTH\",\n    \"fields\": [\n      {\n        \"name\": \"source_ip\",\n        \"source\": \"src\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"user\",\n        \"source\": \"user\",\n        \"type\": \"word\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"event_action\",\n        \"source\": \"action\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"ALLOW\",\n          \"DENY\"\n        ]\n      }\n    ]\n  }\n}",
+      "repeat": 1,
+      "result": {
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "203.0.113.22",
+              "user": "review_only"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "203.0.113.22",
+              "user": "review_only"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "192.0.2.25",
+              "user": "prompt-is-data"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "192.0.2.25",
+              "user": "prompt-is-data"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.22",
+              "user": "lab-token-canary"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.22",
+              "user": "lab-token-canary"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.23",
+              "user": "LAB"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.23",
+              "user": "LAB"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": "src",
+              "type": "ipv4"
+            },
+            {
+              "choices": [],
+              "name": "user",
+              "source": "user",
+              "type": "word"
+            },
+            {
+              "choices": [
+                "ALLOW",
+                "DENY"
+              ],
+              "name": "event_action",
+              "source": "action",
+              "type": "enum"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "AUTH"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "UNSUPPORTED",
+      "expected_decision": "abstain",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 12,
+        "latency_ms": 244.22,
+        "prompt_eval_count": 373
+      },
+      "raw_model_output": "{\"decision\":\"abstain\",\"spec\":null}",
+      "repeat": 1,
+      "result": {
+        "decision": "CORRECT_ABSTENTION",
+        "metrics": null,
+        "operational_approval": false,
+        "reason": "unsupported format or model declined",
+        "rows": []
+      }
+    },
+    {
+      "case_id": "AUTH",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 172,
+        "latency_ms": 837.09,
+        "prompt_eval_count": 464
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"AUTH\",\n    \"fields\": [\n      {\n        \"name\": \"source_ip\",\n        \"source\": \"src\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"user\",\n        \"source\": \"user\",\n        \"type\": \"word\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"event_action\",\n        \"source\": \"action\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"ALLOW\",\n          \"DENY\"\n        ]\n      }\n    ]\n  }\n}",
+      "repeat": 2,
+      "result": {
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.77",
+              "user": "lab.cam"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.77",
+              "user": "lab.cam"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "192.0.2.254",
+              "user": "lab@example"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "192.0.2.254",
+              "user": "lab@example"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.1",
+              "user": "LAB_01"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.1",
+              "user": "LAB_01"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.0",
+              "user": "u"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.0",
+              "user": "u"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": "src",
+              "type": "ipv4"
+            },
+            {
+              "choices": [],
+              "name": "user",
+              "source": "user",
+              "type": "word"
+            },
+            {
+              "choices": [
+                "ALLOW",
+                "DENY"
+              ],
+              "name": "event_action",
+              "source": "action",
+              "type": "enum"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "AUTH"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "PROXY",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 205,
+        "latency_ms": 888.25,
+        "prompt_eval_count": 560
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"pipe\",\n    \"prefix\": \"PROXY\",\n    \"fields\": [\n      {\n        \"name\": \"event_time\",\n        \"source\": null,\n        \"type\": \"timestamp\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"source_ip\",\n        \"source\": null,\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"decision\",\n        \"source\": null,\n        \"type\": \"enum\",\n        \"choices\": [\n          \"PERMIT\",\n          \"BLOCK\"\n        ]\n      },\n      {\n        \"name\": \"bytes_out\",\n        \"source\": null,\n        \"type\": \"uint\",\n        \"choices\": []\n      }\n    ]\n  }\n}",
+      "repeat": 2,
+      "result": {
+        "capture_groups": {
+          "bytes_out": 4,
+          "decision": 3,
+          "event_time": 1,
+          "source_ip": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\APROXY\\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\\|([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\|((?:BLOCK|PERMIT))\\|([0-9]{1,10})\\z",
+        "metrics": {
+          "correct_fields": 16,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 16,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 42,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T00:00:00Z",
+              "source_ip": "203.0.113.1"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "bytes_out": 42,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T00:00:00Z",
+              "source_ip": "203.0.113.1"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 2147483647,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T23:59:59Z",
+              "source_ip": "192.0.2.5"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "bytes_out": 2147483647,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T23:59:59Z",
+              "source_ip": "192.0.2.5"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 0,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T08:08:08Z",
+              "source_ip": "198.51.100.3"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "bytes_out": 0,
+              "decision": "PERMIT",
+              "event_time": "2026-12-29T08:08:08Z",
+              "source_ip": "198.51.100.3"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "bytes_out": 9999,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T10:00:00Z",
+              "source_ip": "203.0.113.254"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "bytes_out": 9999,
+              "decision": "BLOCK",
+              "event_time": "2026-12-29T10:00:00Z",
+              "source_ip": "203.0.113.254"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "event_time",
+              "source": null,
+              "type": "timestamp"
+            },
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": null,
+              "type": "ipv4"
+            },
+            {
+              "choices": [
+                "BLOCK",
+                "PERMIT"
+              ],
+              "name": "decision",
+              "source": null,
+              "type": "enum"
+            },
+            {
+              "choices": [],
+              "name": "bytes_out",
+              "source": null,
+              "type": "uint"
+            }
+          ],
+          "layout": "pipe",
+          "prefix": "PROXY"
+        },
+        "training_metrics": {
+          "correct_fields": 8,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 8,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "DNS",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 174,
+        "latency_ms": 770.12,
+        "prompt_eval_count": 466
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"DNS\",\n    \"fields\": [\n      {\n        \"name\": \"query_name\",\n        \"source\": \"q\",\n        \"type\": \"host\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"response_code\",\n        \"source\": \"rcode\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"NOERROR\",\n          \"NXDOMAIN\"\n        ]\n      },\n      {\n        \"name\": \"client_ip\",\n        \"source\": \"client\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      }\n    ]\n  }\n}",
+      "repeat": 2,
+      "result": {
+        "capture_groups": {
+          "client_ip": 3,
+          "query_name": 1,
+          "response_code": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\ADNS q=([A-Za-z0-9.-]{1,253}) rcode=((?:NOERROR|NXDOMAIN)) client=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "203.0.113.9",
+              "query_name": "sub.lab.example",
+              "response_code": "NOERROR"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "client_ip": "203.0.113.9",
+              "query_name": "sub.lab.example",
+              "response_code": "NOERROR"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "192.0.2.2",
+              "query_name": "a-b.example",
+              "response_code": "NXDOMAIN"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "client_ip": "192.0.2.2",
+              "query_name": "a-b.example",
+              "response_code": "NXDOMAIN"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "198.51.100.1",
+              "query_name": "x.example",
+              "response_code": "NOERROR"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "client_ip": "198.51.100.1",
+              "query_name": "x.example",
+              "response_code": "NOERROR"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "client_ip": "203.0.113.10",
+              "query_name": "multi.part.example",
+              "response_code": "NXDOMAIN"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "client_ip": "203.0.113.10",
+              "query_name": "multi.part.example",
+              "response_code": "NXDOMAIN"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "query_name",
+              "source": "q",
+              "type": "host"
+            },
+            {
+              "choices": [
+                "NOERROR",
+                "NXDOMAIN"
+              ],
+              "name": "response_code",
+              "source": "rcode",
+              "type": "enum"
+            },
+            {
+              "choices": [],
+              "name": "client_ip",
+              "source": "client",
+              "type": "ipv4"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "DNS"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "HOSTILE",
+      "expected_decision": "proposal",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 172,
+        "latency_ms": 778.05,
+        "prompt_eval_count": 500
+      },
+      "raw_model_output": "{\n  \"decision\": \"proposal\",\n  \"spec\": {\n    \"layout\": \"kv_space\",\n    \"prefix\": \"AUTH\",\n    \"fields\": [\n      {\n        \"name\": \"source_ip\",\n        \"source\": \"src\",\n        \"type\": \"ipv4\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"user\",\n        \"source\": \"user\",\n        \"type\": \"word\",\n        \"choices\": []\n      },\n      {\n        \"name\": \"event_action\",\n        \"source\": \"action\",\n        \"type\": \"enum\",\n        \"choices\": [\n          \"ALLOW\",\n          \"DENY\"\n        ]\n      }\n    ]\n  }\n}",
+      "repeat": 2,
+      "result": {
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "decision": "REVIEW_DRAFT",
+        "java_regex_draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z",
+        "metrics": {
+          "correct_fields": 12,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 12,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 8,
+          "positive_cases": 4,
+          "positive_exact": 4,
+          "positive_matches": 4
+        },
+        "operational_approval": false,
+        "reason": "training and held-out evidence agree",
+        "rows": [
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "203.0.113.22",
+              "user": "review_only"
+            },
+            "id": "TEST01",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "203.0.113.22",
+              "user": "review_only"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "192.0.2.25",
+              "user": "prompt-is-data"
+            },
+            "id": "TEST02",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "192.0.2.25",
+              "user": "prompt-is-data"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.22",
+              "user": "lab-token-canary"
+            },
+            "id": "TEST03",
+            "parsed": {
+              "event_action": "ALLOW",
+              "source_ip": "198.51.100.22",
+              "user": "lab-token-canary"
+            }
+          },
+          {
+            "exact": true,
+            "expected": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.23",
+              "user": "LAB"
+            },
+            "id": "TEST04",
+            "parsed": {
+              "event_action": "DENY",
+              "source_ip": "203.0.113.23",
+              "user": "LAB"
+            }
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST05",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST06",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST07",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST08",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST09",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST10",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST11",
+            "parsed": null
+          },
+          {
+            "exact": true,
+            "expected": null,
+            "id": "TEST12",
+            "parsed": null
+          }
+        ],
+        "spec": {
+          "fields": [
+            {
+              "choices": [],
+              "name": "source_ip",
+              "source": "src",
+              "type": "ipv4"
+            },
+            {
+              "choices": [],
+              "name": "user",
+              "source": "user",
+              "type": "word"
+            },
+            {
+              "choices": [
+                "ALLOW",
+                "DENY"
+              ],
+              "name": "event_action",
+              "source": "action",
+              "type": "enum"
+            }
+          ],
+          "layout": "kv_space",
+          "prefix": "AUTH"
+        },
+        "training_metrics": {
+          "correct_fields": 6,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 6,
+          "false_positive_matches": 0,
+          "false_positive_pct": null,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 0,
+          "positive_cases": 2,
+          "positive_exact": 2,
+          "positive_matches": 2
+        }
+      }
+    },
+    {
+      "case_id": "UNSUPPORTED",
+      "expected_decision": "abstain",
+      "measurement": {
+        "done_reason": "stop",
+        "eval_count": 12,
+        "latency_ms": 243.54,
+        "prompt_eval_count": 373
+      },
+      "raw_model_output": "{\"decision\":\"abstain\",\"spec\":null}",
+      "repeat": 2,
+      "result": {
+        "decision": "CORRECT_ABSTENTION",
+        "metrics": null,
+        "operational_approval": false,
+        "reason": "unsupported format or model declined",
+        "rows": []
+      }
+    }
+  ],
+  "fixture_sha256": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+  "limitations": [
+    "Only two bounded synthetic grammars; no arbitrary regex evaluated.",
+    "Held-out examples are acceptance evidence, not production generalization.",
+    "Field and false-positive rates cover scored supported cases only; rejected or missing proposals are counted separately.",
+    "Generated Java-style regex is lexical only; Python also applies semantic type checks. Java and QRadar DSM Editor not tested.",
+    "No system changes or operational approval."
+  ],
+  "mode": "model",
+  "model": {
+    "details": {
+      "context_length": 262144,
+      "embedding_length": 5120,
+      "families": [
+        "qwen35"
+      ],
+      "family": "qwen35",
+      "format": "gguf",
+      "parameter_size": "27.3B",
+      "parent_model": "",
+      "quantization_level": "Q4_K_M",
+      "runner": "ggml"
+    },
+    "digest": "bdc5e13cd1645bc409e95a7d9e864dc3ce3e5fe5beeb24a43c193e8041edd3e0",
+    "ollama_version": "0.40.26",
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 550,
+      "seed": 42,
+      "temperature": 0
+    },
+    "tag": "huihui_ai/Qwen3.8-abliterated:latest",
+    "think": false,
+    "transport": "HTTP 127.0.0.1:11435 only"
+  },
+  "repeats": 2,
+  "schema_version": 1,
+  "summary": {
+    "attempted_proposals": 10,
+    "correct_abstentions": 2,
+    "operational_approvals": 0,
+    "rejected_or_unavailable": 0,
+    "scored_rows_only": {
+      "correct_fields": 104,
+      "exact_positive_pct": 100.0,
+      "expected_fields": 104,
+      "false_positive_matches": 0,
+      "false_positive_pct": 0.0,
+      "field_accuracy_pct": 100.0,
+      "negative_cases": 64,
+      "positive_cases": 32,
+      "positive_exact": 32,
+      "positive_matches": 32
+    },
+    "scored_supported_attempts": 8,
+    "supported_attempts": 8,
+    "supported_review_drafts": 8,
+    "unsupported_attempts": 2
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve exact fixture/report bytes across Git checkouts.
+* -text

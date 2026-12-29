@@ -1,0 +1,114 @@
+{
+  "candidate": "v0.1.0-rc.1",
+  "date_hkt": "2026-12-29",
+  "fixture": {
+    "independent_unique_held_out_supported": 48,
+    "sha256": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+    "supported_cases": 4,
+    "unsupported_cases": 1
+  },
+  "gitleaks": {
+    "default_rules": true,
+    "findings": 0,
+    "scope": "candidate staging directory",
+    "version": "8.30.1"
+  },
+  "model": {
+    "cloud_disabled_log": true,
+    "device": "RTX 5090",
+    "digest": "bdc5e13cd1645bc409e95a7d9e864dc3ce3e5fe5beeb24a43c193e8041edd3e0",
+    "final_median_ms": 849.13,
+    "final_repeats_same_raw": true,
+    "final_run_calls": 10,
+    "first_final_same_validated_results": true,
+    "first_run_calls": 10,
+    "gpu_full_offload_log": true,
+    "loopback_only_log": true,
+    "ollama": "0.40.26",
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 550,
+      "seed": 42,
+      "temperature": 0,
+      "think": false
+    },
+    "owned_processes_stopped": true,
+    "parameters": "27.3B",
+    "port_not_reachable": true,
+    "quantization": "Q4_K_M",
+    "tag": "huihui_ai/Qwen3.8-abliterated:latest"
+  },
+  "public_published_at_local_validation": false,
+  "results": {
+    "baseline": {
+      "correct_fields": 52,
+      "negative_false_matches": 0,
+      "negatives": 32,
+      "positive_exact": 16,
+      "supported_drafts": 4,
+      "unsupported_abstentions": 1
+    },
+    "final_model": {
+      "calls": 10,
+      "correct_fields": 104,
+      "negative_false_matches": 0,
+      "negatives": 64,
+      "positive_exact": 32,
+      "supported_drafts": 8,
+      "unsupported_abstentions": 2
+    },
+    "observed_model_superiority": false
+  },
+  "source": {
+    "original_archive_not_distributed": true,
+    "original_personal_archive_preserved": true
+  },
+  "tests": {
+    "browser": [
+      {
+        "document_width": 1440,
+        "page_errors": 0,
+        "proposal_rows": 10,
+        "remote_network_requests": 0,
+        "viewport": [
+          1440,
+          900
+        ]
+      },
+      {
+        "document_width": 768,
+        "page_errors": 0,
+        "proposal_rows": 10,
+        "remote_network_requests": 0,
+        "viewport": [
+          768,
+          1024
+        ]
+      },
+      {
+        "document_width": 390,
+        "page_errors": 0,
+        "proposal_rows": 10,
+        "remote_network_requests": 0,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    ],
+    "cross_os_sha256": {
+      "baseline-results.json": "f840a7946bfb895093c5462697488b0964a0b3c6d0dbea26822d5824dd5a6fe9",
+      "review-report.html": "8e9dd849b0df769bb7ece5af14965dd98651673ba222fe5973dd34dc35963833"
+    },
+    "github_ci": "candidate_not_run",
+    "java_regex": "not_tested",
+    "linux_passed": 33,
+    "linux_tk_gui": "not_tested",
+    "linux_wsl_python": "3.12.3",
+    "live_qradar_dsm": "not_tested",
+    "offline_replayed_final_model_calls": 10,
+    "windows_passed": 33,
+    "windows_python": "3.14.0",
+    "windows_tk_gui": true
+  }
+}
