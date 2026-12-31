@@ -1,8 +1,8 @@
 {
   "repo": "adrianckc/AI-Log-Parser-Evaluation-Lab",
-  "tag": "v0.1.0-rc.3",
+  "tag": "v0.1.0",
   "source": {
-    "log_parser_lab/__init__.py": "179c91d8c3b4525988ec56f351f4e90cf2758fa87c0c0d0c8b442887fc402a22",
+    "log_parser_lab/__init__.py": "5bb2ee15939b3af27d9a8be2bfda013a44f2c3a7b2c819f106ac0e96f4d509b1",
     "log_parser_lab/__main__.py": "a64c8fb438948a317c1d53a0783edcb35d06997bc7b58b342cb9ee24ef30c58a",
     "log_parser_lab/core.py": "e1abfc0606f518a4f684b1138cf402a4534ca16a9dcb2ad4a21b9c3a2a8fb14b",
     "log_parser_lab/model.py": "48a75e3b15409e68016c3f52e5c705bb61c5d9cd7106915fc87374c686366ccd",

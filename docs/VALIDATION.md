@@ -1,10 +1,12 @@
 # Validation
 
-## v0.1.0-rc.3
+## v0.1.0
+
+[PR #2](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/2) added strict replay checks, completion status and regression tests. The rc.3 merge commit `2eb3e28` passed [four Python jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52941058795) and [two JVM jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52941058787) on main. The [v0.1.0 release](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0) links the final revision's CI and downloadable evidence.
 
 Run the [Python checks](../.github/workflows/checks.yml) and [JVM checks](../.github/workflows/jvm-parity.yml) on the exact revision. Both platforms must pass 45 unit tests (33 original and 12 regression tests), 13 harness tests, 258 frozen comparisons, 12,309 robustness checks, the extracted source ZIP and Tk smoke tests. Chrome checks the report at three viewport sizes on Ubuntu. The model failure cases use offline mocks. They make no new inference calls.
 
-The canonical replay payload retains the archived observations. Only source pins, test count, status and unavailable count changed from rc.2. Current SHA-256 is `3db7af3324afae2c8f31554d8953ddfae6c82b3f7d89e36dcf24a1f759bbdcf1`. See [acceptance criteria](../validation/jvm/ACCEPTANCE.md) for denominators and scope. Timing measurements are diagnostic. DSM Editor and production SIEM integration remain untested.
+The canonical replay payload retains the archived observations. Only source pins, test count, status and unavailable count changed from rc.2. Current SHA-256 is `3c872380ee52e25b6391f5c61005bb8970671d95a6375a8685530e5f5d8c0e6d`. See [acceptance criteria](../validation/jvm/ACCEPTANCE.md) for denominators and scope. Timing measurements are diagnostic. DSM Editor and production SIEM integration remain untested.
 
 ## v0.1.0-rc.2
 

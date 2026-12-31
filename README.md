@@ -2,7 +2,7 @@
 
 [![Offline validation](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml/badge.svg)](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**v0.1.0-rc.3 · JVM validation based on [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1).** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
+**v0.1.0 · JVM validation based on [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1).** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
 
 **Can an AI-generated parser draft survive deterministic validation?** The model proposes a data-only specification from labelled synthetic training lines. A bounded grammar compiler, semantic field checks and independently authored held-out positives/negatives validate the draft. The model is never given arbitrary regex execution or SIEM writes.
 

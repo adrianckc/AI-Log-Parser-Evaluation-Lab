@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 import sys
 
-REFERENCE = "3db7af3324afae2c8f31554d8953ddfae6c82b3f7d89e36dcf24a1f759bbdcf1"
+REFERENCE = "3c872380ee52e25b6391f5c61005bb8970671d95a6375a8685530e5f5d8c0e6d"
 ARCHIVES = {
     "v0.1.0-rc.1": "94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d",
-    "v0.1.0-rc.2": "70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba"
+    "v0.1.0-rc.2": "70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba",
+    "v0.1.0-rc.3": "3db7af3324afae2c8f31554d8953ddfae6c82b3f7d89e36dcf24a1f759bbdcf1"
 }
 
 
