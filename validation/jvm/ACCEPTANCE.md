@@ -2,6 +2,10 @@
 
 **結論**　2026-12-29 HKT 固定 rc.1 的本機 Linux 測試及 GitHub Actions 原生 Windows、Ubuntu 驗收均通過。JVM 執行了原程式產生的 Java regex。直接將 regex 命中視為接受，會在 32 條 held-out 負例中錯收 9 條（28.125%）。這只描述本組特選測試資料。
 
+## rc.2 版本核對
+
+rc.2 更新套件版本及 CLI 說明。只替換原有參考 payload 的 pins 資料，保留全部原始擷取、欄位預期及結果。新版參考 SHA-256 為 `70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba`。下方 rc.1 歷史報告保留舊雜湊。CI 只接受新版，配對檢查拒絕混用兩個版本。
+
 ## 各層分開評分
 
 1. 來源與提案。所用上游檔案、oracle 及 Java worker 的 SHA-256 必須與 pins.json 一致。原 33 項 unittest 全過。verify_record 離線重算全部 10 份 final 模型回應，並核對原有 baseline-results.json。每組須有 4 個 REVIEW_DRAFT、1 個 CORRECT_ABSTENTION、0 個 operational approvals。UNSUPPORTED 的 2 條 training 和 3 條 held-out 只核對識別碼、標籤與整個案例的 abstain，不產生 regex，不計進分母。

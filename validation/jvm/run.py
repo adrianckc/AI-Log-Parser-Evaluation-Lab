@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from datetime import datetime, timezone, timedelta
 
 KIT = Path(__file__).resolve().parent
-PIN_HASH = "57f8ffe99fdeba246199fd7e3eaef192799c9a46bd122f0b42a5f343f6e81583"
+PIN_HASH = "d99a5656998f2e81e915e0273b775cf820d4ff869be7e5eb004a0e21539e8089"
 HKT = timezone(timedelta(hours=8))
 ARMS = ("baseline", "model1", "model2")
 

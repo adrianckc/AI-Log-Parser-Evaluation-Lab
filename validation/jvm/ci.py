@@ -8,7 +8,7 @@ import sys
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import read_report, verify
+from check import REFERENCE, read_report, verify
 
 
 def main():
@@ -34,6 +34,8 @@ def main():
                    env={**os.environ, "PYTHON": sys.executable})
     data = read_report(report)
     info = verify(data)
+    if data["payload_sha256"] != REFERENCE:
+        raise SystemExit("Archived report cannot satisfy current CI")
     if data["commit"] != os.environ["GITHUB_SHA"]:
         raise SystemExit("Unexpected replay commit")
     if (info["os"] != system or info["python"] != platform.python_version()

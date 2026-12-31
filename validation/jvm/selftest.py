@@ -86,6 +86,8 @@ class Controls(unittest.TestCase):
         linux = {"environment":{"os":"Linux"}, "commit":"one"}
         win = {"environment":{"os":"Windows"}, "commit":"one"}
         verify_platforms([linux, win])
+        with self.assertRaises(ValueError):
+            verify_platforms([dict(linux, payload_sha256="rc1"), dict(win, payload_sha256="rc2")])
         for envs in ([linux, linux], [win], [win, win], [linux, win, linux],
                      [linux, dict(win, commit="other")], [linux, dict(win, commit=None)]):
             with self.subTest(envs=envs), self.assertRaises(ValueError):

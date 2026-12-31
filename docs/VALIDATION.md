@@ -1,8 +1,16 @@
 # Validation
 
+## v0.1.0-rc.2
+
+[PR #1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/1) merged at `8a0d995`. All six main-branch jobs passed in the [JVM](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929307141) and [Python](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929307160) workflows. See the release notes for the final candidate runs.
+
+The package version and CLI description changed after the merge. The new canonical replay reference was derived by replacing only the pins in the archived payload. The archived observations, fixtures, parser rules and independent expectations remain unchanged. The two historical Linux reports retain their original digest. Current CI requires the rc.2 digest below.
+
+`70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba`
+
 ## Windows and Linux JVM results
 
-On 2026-12-29 HKT, [GitHub Actions run 52556681468](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) tested [commit 161f16b](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/161f16b5cc3b99c1ada0c152abbb05cf1e595805) on the JVM validation branch. The [workflow](../.github/workflows/jvm-parity.yml) covers pushes to `validation/jvm-parity` and pull requests targeting `main`. Its `main` push trigger takes effect only once the workflow is present there. The tagged rc.1 snapshot predates these checks.
+On 2026-12-29 HKT, [GitHub Actions run 52556681468](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) tested [commit 161f16b](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/161f16b5cc3b99c1ada0c152abbb05cf1e595805) on the JVM validation branch. The [workflow](../.github/workflows/jvm-parity.yml) covers pushes to `validation/jvm-parity` and pull requests targeting `main`. Pushes to `main` also run both jobs. The tagged rc.1 snapshot predates these checks.
 
 | Runner | Python | Temurin JVM | Result |
 | --- | --- | --- | --- |

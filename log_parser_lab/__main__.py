@@ -35,7 +35,7 @@ def run(mode,repeats=1):
     result={"decision":"MODEL_UNAVAILABLE","reason":"local model call failed safely","metrics":None,"rows":[],"operational_approval":False}
    rows.append({"case_id":c["id"],"expected_decision":c["expected_decision"],"repeat":repeat+1,"raw_model_output":raw,"measurement":measurement,"result":result})
    print(c["id"],repeat+1,result["decision"],file=sys.stderr,flush=True)
- return {"schema_version":1,"mode":mode,"fixture_sha256":digest,"repeats":repeats,"model":identity,"summary":aggregate(rows),"cases":rows,"limitations":["Only two bounded synthetic grammars; no arbitrary regex evaluated.","Held-out examples are acceptance evidence, not production generalization.","Field and false-positive rates cover scored supported cases only; rejected or missing proposals are counted separately.","Generated Java-style regex is lexical only; Python also applies semantic type checks. Java and QRadar DSM Editor not tested.","No system changes or operational approval."]}
+ return {"schema_version":1,"mode":mode,"fixture_sha256":digest,"repeats":repeats,"model":identity,"summary":aggregate(rows),"cases":rows,"limitations":["Only two bounded synthetic grammars; no arbitrary regex evaluated.","Held-out examples are acceptance evidence, not production generalization.","Field and false-positive rates cover scored supported cases only; rejected or missing proposals are counted separately.","This Python run checks semantic types. Run the separate JVM suite to verify lexical captures. QRadar DSM Editor remains untested.","No system changes or operational approval."]}
 
 def main(argv=None):
  p=argparse.ArgumentParser(description="Synthetic AI parser proposal evaluation")

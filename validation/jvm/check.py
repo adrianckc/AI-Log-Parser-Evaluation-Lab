@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import sys
 
-REFERENCE = "94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d"
+REFERENCE = "70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba"
+ARCHIVE = "94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d"
 
 
 def unique_object(pairs):
@@ -33,7 +34,8 @@ def read_report(path):
 
 def verify(report):
     raw = json.dumps(report["payload"], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-    if not (hashlib.sha256(raw).hexdigest() == report["payload_sha256"] == REFERENCE
+    expected = ARCHIVE if report["payload"]["pins"]["tag"] == "v0.1.0-rc.1" else REFERENCE
+    if not (hashlib.sha256(raw).hexdigest() == report["payload_sha256"] == expected
             and report["status"] == "PASS" and report["dsm"] == "NOT_TESTED"
             and report["operational_approval"] is False):
         raise ValueError("status, scope or payload differs from the measured reference")
@@ -54,6 +56,8 @@ def verify_platforms(reports):
     systems = {env["os"] for env in environments}
     if len(environments) != 2 or systems != {"Windows", "Linux"}:
         raise ValueError("expected one Windows and one Linux report")
+    if reports[0].get("payload_sha256") != reports[1].get("payload_sha256"):
+        raise ValueError("reports from different replay versions")
     if reports[0].get("commit") != reports[1].get("commit"):
         raise ValueError("reports from different commits or missing one commit")
 

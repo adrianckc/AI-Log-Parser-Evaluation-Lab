@@ -14,7 +14,7 @@ From the checkout root, use `bash validation/jvm/run.sh .` on Linux or `.\valida
 
 To compare two downloaded replay files use `python -I -B validation/jvm/check.py --pair ../win/result-replay.json ../linux/result-replay.json`. This checks both platform labels and payloads. Commit identifiers must agree when present. Two local reports can both omit the commit. Verify the GitHub run and commit separately. Metadata alone cannot prove where a file ran.
 
-The source pins cover the rc.1 parser, fixtures, tests and saved responses. Unexpected input changes stop validation. Review each change independently before updating any pins or expectations.
+Use the rc.2 checkout or its source ZIP. This kit pins the rc.2 package metadata and CLI, the unchanged parser, fixtures, tests and saved responses. The archived Linux reports remain readable as rc.1 evidence. Unexpected input changes stop validation. Review each change independently before updating any pins or expectations.
 
 ---
 
@@ -26,7 +26,7 @@ Java 與 Python 在 48 條受支援 held-out 上同樣匹配 25 條，當中 9 �
 
 ## 版本及來源
 
-測試鎖定 [rc.1 原始碼](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c)。[分支驗證紀錄](../../docs/VALIDATION.md) 另列 Windows 同 Linux 執行環境、結果及限制。
+目前套件使用 rc.2，歷史測試基於 [rc.1 原始碼](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c)。[分支驗證紀錄](../../docs/VALIDATION.md) 另列 Windows 同 Linux 執行環境、結果及限制。
 
 - [原驗證紀錄](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/v0.1.0-rc.1/docs/VALIDATION.md)
 - [parser 原碼](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/log_parser_lab/core.py) · [原測試](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/tests/test_parser.py) · [CI](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c/.github/workflows/checks.yml)
@@ -34,7 +34,7 @@ Java 與 Python 在 48 條受支援 held-out 上同樣匹配 25 條，當中 9 �
 
 ## 執行
 
-以下例子假設已將 validation/jvm 複製到 repo 以外。亦可以直接在 repo 根目錄執行上方指令。使用現有對應版本目錄，或另取 [固定 commit 的源碼 ZIP](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/archive/a4b335be8bdc0fe2820c0c22219d88cf0b3f386c.zip)，源碼 ZIP 可直接作為參數。從複製出來的套件目錄執行。程式只使用 Python 3.12+ 標準庫和 Java source-file mode，建議完整 JDK 21。java 在 PATH 上即可，不必另外執行 javac。若設定 PYTHON，值應為單一 Python 執行檔路徑，不含參數。
+以下例子假設已將 validation/jvm 複製到 repo 以外。亦可以直接在 repo 根目錄執行上方指令。使用現有對應版本目錄，或另取 [rc.2 源碼 ZIP](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/archive/refs/tags/v0.1.0-rc.2.zip)，源碼 ZIP 可直接作為參數。從複製出來的套件目錄執行。程式只使用 Python 3.12+ 標準庫和 Java source-file mode，建議完整 JDK 21。java 在 PATH 上即可，不必另外執行 javac。若設定 PYTHON，值應為單一 Python 執行檔路徑，不含參數。
 
 ### Windows PowerShell
 

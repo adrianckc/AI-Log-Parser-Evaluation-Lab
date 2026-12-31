@@ -1,6 +1,6 @@
 # AI Log Parser Evaluation Lab｜AI 日誌解析驗證實驗室
 
-**JVM 驗證** 以 [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1) 為基礎。模型根據合成訓練資料提出欄位規格，程式按受限語法產生 regex，再以預先標註的資料驗證。通過的草稿只供人工覆核。
+**v0.1.0-rc.2 JVM 驗證** 以 [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1) 為基礎。模型根據合成訓練資料提出欄位規格，程式按受限語法產生 regex，再以預先標註的資料驗證。通過的草稿只供人工覆核。
 
 ## Windows 與 Linux 實測
 
