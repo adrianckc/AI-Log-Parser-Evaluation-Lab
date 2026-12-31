@@ -1,0 +1,95 @@
+name: Publish verified v0.1.0
+on:
+  push:
+    branches: ['release/v0.1.0']
+permissions: {}
+concurrency: publish-v010
+jobs:
+  publish:
+    if: github.repository == 'adrianckc/AI-Log-Parser-Evaluation-Lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 02e675070071bad363343af4248f5faf1158ea25
+          persist-credentials: false
+      - name: Verify tested source and evidence, publish v0.1.0 and check downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: adrianckc/AI-Log-Parser-Evaluation-Lab
+          TARGET: 02e675070071bad363343af4248f5faf1158ea25
+          TAG: v0.1.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          api="repos/$GITHUB_REPOSITORY"
+          for id in 52941214951 52941214932; do
+            test "$(gh api "$api/actions/runs/$id" --jq '[.head_sha,.head_branch,.event,.conclusion]|join(" ")')" = "$TARGET main push success"
+          done
+
+          proof="$RUNNER_TEMP/proof"
+          gh run download 52941214932 --dir "$proof"
+          python3 -I -B validation/jvm/check.py --pair "$proof"/jvm-parity-*/result-replay.json
+          for system in Linux Windows; do
+            work="$RUNNER_TEMP/$system"
+            mkdir -p "$work/jvm-validation"
+            cp "$proof/jvm-parity-$system-1/"{result-replay,robustness}.json "$work/jvm-validation/"
+            RUNNER_TEMP="$work" RUNNER_OS="$system" GITHUB_SHA="$TARGET" python3 -I -B validation/robustness/check_artifacts.py
+          done
+
+          out="$RUNNER_TEMP/assets"
+          mkdir "$out"
+          base="AI-Log-Parser-Evaluation-Lab-$TAG"
+          cp "$proof/tested-source-1/$base-source.zip" "$out/"
+          git show "$TARGET:review-report.html" > "$out/synthetic-report.html"
+          (cd "$proof" && zip -q "$out/jvm-evidence.zip" jvm-parity-{Windows,Linux}-1/{result-replay,robustness}.json)
+          cd "$out"
+          echo "db54cd1014645e7d7748734239b14987ad7511cb74d4b419909f1a3813ac7944  $base-source.zip" | sha256sum -c -
+          unzip -tq "$base-source.zip"
+          unzip -p "$base-source.zip" "$base/review-report.html" | cmp synthetic-report.html -
+          unzip -tq jvm-evidence.zip
+          sha256sum "$base-source.zip" jvm-evidence.zip synthetic-report.html > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## AI Log Parser Evaluation Lab v0.1.0
+
+          This first stable release evaluates bounded parser drafts offline. It includes a hand-authored baseline, saved synthetic model responses, a Python evaluator, a native Java Pattern test harness and independent expected results. Start with the [offline commands](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/02e675070071bad363343af4248f5faf1158ea25/README.md#reproduce-without-model-or-network) or [香港繁體中文](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/02e675070071bad363343af4248f5faf1158ea25/README.zh-HK.md).
+
+          ### What the tests found
+
+          In each pass, both regex engines matched 25 of 48 held-out inputs, including nine invalid rows. Separate semantic checks rejected all nine. Both validators accepted 16/16 positives with 52/52 correct fields and rejected 32/32 negatives. Repeated passes reuse the same inputs.
+
+          - [PR #1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/1) adds JVM parity, independent expectations, boundary cases and seeded robustness tests.
+          - [PR #2](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/2) checks model metadata and JSON types, reports failed abstentions accurately and preserves incomplete runs for diagnosis. New records use schema 2. Original schema 1 evidence remains readable.
+          - Exit codes for evaluation, replay and report generation are 0 for complete, 1 for partial and 2 for failed or invalid. A completed evaluation can contain rejected proposals.
+
+          ### Release verification
+
+          All six main jobs passed on [02e6750](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/02e675070071bad363343af4248f5faf1158ea25).
+
+          - [Python 3.12 and 3.14 on Windows and Ubuntu](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52941214951) passed 45 tests per job. Chrome checked the offline HTML at three viewport sizes.
+          - [Temurin 21 and Python 3.12 on both platforms](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52941214932) passed 13 harness controls, 258 frozen comparisons and 12,309 robustness comparisons per system. Both platforms tested the same source ZIP after clean extraction, including the Tk GUI.
+          - [Validation details](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/02e675070071bad363343af4248f5faf1158ea25/docs/VALIDATION.md) and [JVM reproduction instructions](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/02e675070071bad363343af4248f5faf1158ea25/validation/jvm/README.md) document the test scope.
+
+          Use the named source ZIP for the tested package. The evidence ZIP contains the original replay and robustness reports for Windows and Linux. SHA256SUMS.txt covers both ZIPs and synthetic-report.html.
+
+          Synthetic data only. Offline replay checks consistency and cannot authenticate model provenance. No fresh inference, QRadar DSM Editor validation, live SIEM testing or production approval is implied.
+          NOTES
+
+          test "$(gh api "$api/branches/main" --jq .commit.sha)" = "$TARGET"
+          test "$(gh api "$api/git/matching-refs/tags/$TAG" --jq '[.[] | select(.ref=="refs/tags/v0.1.0")]|length')" = 0
+          test "$(gh api "$api/releases" --jq '[.[]|select(.tag_name=="v0.1.0")]|length')" = 0
+          gh release create "$TAG" --target "$TARGET" --latest \
+            --title "v0.1.0 - AI Log Parser Evaluation Lab" \
+            --notes-file "$RUNNER_TEMP/notes.md" "$base-source.zip" jvm-evidence.zip synthetic-report.html SHA256SUMS.txt
+          test "$(gh api "$api/commits/$TAG" --jq .sha)" = "$TARGET"
+          test "$(gh release view "$TAG" --json isDraft,isPrerelease,assets --jq '[.isDraft,.isPrerelease,(.assets|length)]|tostring')" = '[false,false,4]'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/download"
+          cd "$RUNNER_TEMP/download"
+          cmp "$out/SHA256SUMS.txt" SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
