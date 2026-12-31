@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from datetime import datetime, timezone, timedelta
 
 KIT = Path(__file__).resolve().parent
-PIN_HASH = "d99a5656998f2e81e915e0273b775cf820d4ff869be7e5eb004a0e21539e8089"
+PIN_HASH = "8588aa67f69ee4799f06622cc3c0fb87d439b110a6d8407e01b3d158055a285e"
 HKT = timezone(timedelta(hours=8))
 ARMS = ("baseline", "model1", "model2")
 
@@ -246,12 +246,14 @@ def run(repo, tmp):
     pins = snapshot(repo, tmp)
     oracle = json.loads((tmp/"expected.json").read_bytes())
     _, stderr = child([sys.executable,"-B","-W","error","-m","unittest","discover","-s","tests","-v"],tmp)
-    require(re.search(r"Ran 33 tests? in ",stderr) and stderr.strip().endswith("OK"), "33 upstream tests required")
+    tests = re.search(r"Ran (\d+) tests? in ", stderr)
+    require(tests and int(tests[1]) == pins["upstream_tests"] >= 33 and stderr.strip().endswith("OK"),
+            "unexpected upstream test count or incomplete test suite")
     jobs, replay, abstentions = prepare(tmp, oracle)
     jvm, rows = java_results(tmp, jobs)
     stats = summarize(rows)
     drafts = [{k:v for k,v in j.items() if k!="rows"} for j in jobs]
-    body = dict(pins=pins, upstream_tests=33, replay=replay, abstentions=abstentions,
+    body = dict(pins=pins, upstream_tests=int(tests[1]), replay=replay, abstentions=abstentions,
                 patterns=drafts, distinct_patterns=len({j["draft"] for j in jobs}),
                 summary=stats, observations=rows)
     ok = not any(r["errors"] for r in rows)

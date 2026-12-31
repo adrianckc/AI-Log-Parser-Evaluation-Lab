@@ -2,13 +2,17 @@
 
 **結論**　2026-12-29 HKT 固定 rc.1 的本機 Linux 測試及 GitHub Actions 原生 Windows、Ubuntu 驗收均通過。JVM 執行了原程式產生的 Java regex。直接將 regex 命中視為接受，會在 32 條 held-out 負例中錯收 9 條（28.125%）。這只描述本組特選測試資料。
 
+## v0.1.0-rc.3 驗收
+
+45 項原始碼測試包括原有 33 項及 12 項證據與報告回歸測試。13 項 JVM 對照器自測另計。新參考值沿用歷史擷取結果，只更新來源 pins、測試數量及 replay 完成狀態欄位。CI 必須使用本版參考值 `3db7af3324afae2c8f31554d8953ddfae6c82b3f7d89e36dcf24a1f759bbdcf1`。兩個平台均須解壓獨立源碼 ZIP，重播、重建報告、執行 JVM 對照同 Tk GUI 測試。
+
 ## rc.2 版本核對
 
-rc.2 更新套件版本及 CLI 說明。只替換原有參考 payload 的 pins 資料，保留全部原始擷取、欄位預期及結果。新版參考 SHA-256 為 `70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba`。下方 rc.1 歷史報告保留舊雜湊。CI 只接受新版，配對檢查拒絕混用兩個版本。
+rc.2 更新套件版本及 CLI 說明。只替換原有參考 payload 的 pins 資料，保留全部原始擷取、欄位預期及結果。新版參考 SHA-256 為 `70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba`。下方 rc.1 歷史報告保留舊雜湊。當時 CI 只接受 rc.2，配對檢查拒絕混用兩個版本。
 
 ## 各層分開評分
 
-1. 來源與提案。所用上游檔案、oracle 及 Java worker 的 SHA-256 必須與 pins.json 一致。原 33 項 unittest 全過。verify_record 離線重算全部 10 份 final 模型回應，並核對原有 baseline-results.json。每組須有 4 個 REVIEW_DRAFT、1 個 CORRECT_ABSTENTION、0 個 operational approvals。UNSUPPORTED 的 2 條 training 和 3 條 held-out 只核對識別碼、標籤與整個案例的 abstain，不產生 regex，不計進分母。
+1. 來源與提案。所用上游檔案、oracle 及 Java worker 的 SHA-256 必須與 pins.json 一致。45 項 unittest 全過。verify_record 離線重算全部 10 份 final 模型回應，並核對原有 baseline-results.json。每組須有 4 個 REVIEW_DRAFT、1 個 CORRECT_ABSTENTION、0 個 operational approvals。UNSUPPORTED 的 2 條 training 和 3 條 held-out 只核對識別碼、標籤與整個案例的 abstain，不產生 regex，不計進分母。
 2. Lexical。以原 compile_spec() 的 Python pattern.fullmatch(line) 對照 JVM 的 Pattern.compile(draft).matcher(line).matches()。不用 trim、換行正規化或預先語義過濾。Java 額外要求 find() 與 matches() 一致。逐行與 expected.json 核對是否匹配、capture 數量、1-based 欄位順序及原始字串。即使兩邊同錯也算失敗。12 份支援草稿皆須成功編譯，實際僅 3 個不同 pattern，AUTH 和 HOSTILE 相同。
 3. Semantic。原 core.parse() 包含輸入限制、完整匹配及欄位處理。新增 Java validate() 只處理已匹配行，依固定欄位位置獨立核對 IPv4、嚴格曆法時間、整數範圍與前導零、域名 label 和 enum。額外 Java 程式只適用這批格式，不屬於上游 regex。比對完整欄位集合、值及 JSON 型別。例子包括 DNS/TEST01 的 Sub.LAB.EXAMPLE 轉為 sub.lab.example，以及 PROXY/TEST01 的字串 "42" 轉整數 42。
 4. Oracle。先人工按合成資料與欄位契約列出原始擷取、分類與理由，再將接受行的預期值按固定規則整理為具名欄位。沿用上游已凍結的語義標籤做交叉核對，未以待測 parser、JVM 或儲存的模型評分生成預期。所有預期為靜態 JSON。reason 記錄人工分類，兩個 parser 只回傳值或拒絕，未實測內部拒絕原因。包含控制字元的行可能在 Python 輸入檢查時已被拒絕。reject_lexical 指裸 regex 本身也不匹配。

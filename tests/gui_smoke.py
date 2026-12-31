@@ -11,7 +11,7 @@ def main():
   a.input.delete("1.0","end");a.input.insert("1.0",'{"decision":"proposal","execute":"x"}')
   assert a.check()["decision"]=="REJECT_INVALID_PROPOSAL"
   a.current=4;a.baseline();assert a.last_result["decision"]=="CORRECT_ABSTENTION"
-  print("Windows actual Tk GUI: baseline, stored real model draft, invalid JSON/schema and unsupported abstention verified.")
+  print("Tk GUI: baseline, stored real model draft, invalid schema and unsupported abstention verified.")
  finally:a.destroy()
 if __name__=="__main__":main()
 

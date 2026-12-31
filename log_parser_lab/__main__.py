@@ -18,6 +18,16 @@ def aggregate(rows):
  totals.update(field_accuracy_pct=rate(totals["correct_fields"],totals["expected_fields"]),exact_positive_pct=rate(totals["positive_exact"],totals["positive_cases"]),false_positive_pct=rate(totals["false_positive_matches"],totals["negative_cases"]))
  return {"attempted_proposals":len(rows),"supported_attempts":sum(r["expected_decision"]=="proposal" for r in rows),"scored_supported_attempts":len(evaluated),"supported_review_drafts":sum(r["result"]["decision"]=="REVIEW_DRAFT" for r in rows),"unsupported_attempts":sum(r["expected_decision"]=="abstain" for r in rows),"correct_abstentions":sum(r["result"]["decision"]=="CORRECT_ABSTENTION" for r in rows),"rejected_or_unavailable":sum(r["result"]["decision"] not in ("REVIEW_DRAFT","CORRECT_ABSTENTION") for r in rows),"scored_rows_only":totals,"operational_approvals":0}
 
+def unavailable():
+ return {"decision":"MODEL_UNAVAILABLE","reason":"local model call failed safely","metrics":None,"rows":[],"operational_approval":False}
+
+def completion(rows):
+ missing=sum(r["result"]["decision"]=="MODEL_UNAVAILABLE" for r in rows)
+ return "COMPLETE" if missing == 0 else "FAILED" if missing == len(rows) else "PARTIAL"
+
+def exit_code(status):
+ return {"COMPLETE":0,"PARTIAL":1,"FAILED":2}[status]
+
 def run(mode,repeats=1):
  cases,digest=fixture();identity=verify_model() if mode=="model" else None
  rows=[]
@@ -32,10 +42,10 @@ def run(mode,repeats=1):
      except ProposalError:obj=None
     result=evaluate(obj,c)
    except ModelError:
-    result={"decision":"MODEL_UNAVAILABLE","reason":"local model call failed safely","metrics":None,"rows":[],"operational_approval":False}
+    result=unavailable()
    rows.append({"case_id":c["id"],"expected_decision":c["expected_decision"],"repeat":repeat+1,"raw_model_output":raw,"measurement":measurement,"result":result})
    print(c["id"],repeat+1,result["decision"],file=sys.stderr,flush=True)
- return {"schema_version":1,"mode":mode,"fixture_sha256":digest,"repeats":repeats,"model":identity,"summary":aggregate(rows),"cases":rows,"limitations":["Only two bounded synthetic grammars; no arbitrary regex evaluated.","Held-out examples are acceptance evidence, not production generalization.","Field and false-positive rates cover scored supported cases only; rejected or missing proposals are counted separately.","This Python run checks semantic types. Run the separate JVM suite to verify lexical captures. QRadar DSM Editor remains untested.","No system changes or operational approval."]}
+ return {"schema_version":2,"status":completion(rows),"mode":mode,"fixture_sha256":digest,"repeats":repeats,"model":identity,"summary":aggregate(rows),"cases":rows,"limitations":["Only two bounded synthetic grammars; no arbitrary regex evaluated.","Held-out examples are acceptance evidence, not production generalization.","Field and false-positive rates cover scored supported cases only; rejected or missing proposals are counted separately.","This Python run checks semantic types. Run the separate JVM suite to verify lexical captures. QRadar DSM Editor remains untested.","No system changes or operational approval."]}
 
 def main(argv=None):
  p=argparse.ArgumentParser(description="Synthetic AI parser proposal evaluation")
@@ -50,7 +60,8 @@ def main(argv=None):
   report=run(a.mode,a.repeat)
   with a.output.open("x",encoding="utf-8",newline="") as f:f.write(json.dumps(report,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
   print(json.dumps(report["summary"],indent=2))
-  return 0
+  print(report["status"],file=sys.stderr)
+  return exit_code(report["status"])
  except (ModelError,ProposalError,OSError) as e:
   print("Evaluation stopped safely:",str(e) if not isinstance(e,OSError) else "file operation failed",file=sys.stderr);return 2
 if __name__=="__main__":raise SystemExit(main())

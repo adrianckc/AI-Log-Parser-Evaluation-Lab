@@ -1,10 +1,16 @@
 # Validation
 
+## v0.1.0-rc.3
+
+Run the [Python checks](../.github/workflows/checks.yml) and [JVM checks](../.github/workflows/jvm-parity.yml) on the exact revision. Both platforms must pass 45 unit tests (33 original and 12 regression tests), 13 harness tests, 258 frozen comparisons, 12,309 robustness checks, the extracted source ZIP and Tk smoke tests. Chrome checks the report at three viewport sizes on Ubuntu. The model failure cases use offline mocks. They make no new inference calls.
+
+The canonical replay payload retains the archived observations. Only source pins, test count, status and unavailable count changed from rc.2. Current SHA-256 is `3db7af3324afae2c8f31554d8953ddfae6c82b3f7d89e36dcf24a1f759bbdcf1`. See [acceptance criteria](../validation/jvm/ACCEPTANCE.md) for denominators and scope. Timing measurements are diagnostic. DSM Editor and production SIEM integration remain untested.
+
 ## v0.1.0-rc.2
 
 [PR #1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/1) merged at `8a0d995`. All six main-branch jobs passed in the [JVM](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929307141) and [Python](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929307160) workflows. See the release notes for the final candidate runs.
 
-The package version and CLI description changed after the merge. The new canonical replay reference was derived by replacing only the pins in the archived payload. The archived observations, fixtures, parser rules and independent expectations remain unchanged. The two historical Linux reports retain their original digest. Current CI requires the rc.2 digest below.
+The package version and CLI description changed after the merge. The new canonical replay reference was derived by replacing only the pins in the archived payload. The archived observations, fixtures, parser rules and independent expectations remain unchanged. The two historical Linux reports retain their original digest. CI at that revision required the rc.2 digest below.
 
 `70780461755cadb0f5f3775b3d48833133dad95666a7e288fa92b53baad636ba`
 
@@ -54,7 +60,7 @@ The first [Windows and Ubuntu property run](https://github.com/adrianckc/AI-Log-
 
 For a new commit, verify both native jobs and their commit identifiers. A replay report covers only the frozen matrix. The companion robustness report covers generated cases and timing diagnostics. A successful reference check on two copies of one OS report does not demonstrate cross-platform parity.
 
-The lab pins ten upstream inputs for reproducibility. A change to any pinned file stops replay before comparison. Review the change, update independent expectations where justified and retain the prior evidence before deliberately revising reference digests. This workflow evaluates the frozen contract only.
+The lab pins twelve upstream inputs for reproducibility. A change to any pinned file stops replay before comparison. Review the change, update independent expectations where justified and retain the prior evidence before deliberately revising reference digests. This workflow evaluates the frozen contract only.
 
 ## Original local validation — 2026-12-29 HKT
 
