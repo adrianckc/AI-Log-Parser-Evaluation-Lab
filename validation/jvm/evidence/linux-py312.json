@@ -1,0 +1,7210 @@
+{
+  "dsm": "NOT_TESTED",
+  "environment": {
+    "arch": "x86_64",
+    "hkt": "2026-12-29T23:23:25+08:00",
+    "jvm": {
+      "version": "21.0.13.1+2-1-deb13u1-Debian",
+      "vm": "OpenJDK 64-Bit Server VM"
+    },
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "operational_approval": false,
+  "payload": {
+    "abstentions": [
+      "baseline",
+      "model1",
+      "model2"
+    ],
+    "distinct_patterns": 3,
+    "observations": [
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "line_sha256": "8b3777642ba02c0612b11b4e7bdaadafb43d7cffd37d230358d46d9648d4837d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "line_sha256": "ffb87a3247e8f378fe0d56f82f943a8eb9c3db554dbdea34c1d9c4f3b04f126d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "line_sha256": "1071c507e6f2d2f67a67d89a6eeba4670a14ca1b10dc79d961031ee6c0e4d4fd",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "line_sha256": "ae34227bb6f3ba573817db3819347579ef1b9a6c020d0d56e628782a443ec725",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "line_sha256": "281ff4e392d94f33a6f30d8da30c4b0eb9c207d5aad1bad5e0e59353d4a26562",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "line_sha256": "d6b3197db1d7642785f20fe3a617072fb5fba6d15e14d4a4c8986b16b92d724f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "316d05fa5e97ce8f036a9e6eb9f44f3ad359afc8e407594da38f811a81825cc9",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "799966cc15062f3b4158f202ee03ae083f12070071ab1564595623cd10b06ddc",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c41c340ec4a60c53c9c2ede8821b2aecd07b4e612b09611085ce81fa3bba2e8",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "d74b1ef7594d60d384761037c0bdb3177191d12366531d4a094d5cbddb7a59a7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a40223016c8394606e7e5ff6b632095330c79a392cd0905dd6a4363c43d7dac6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "965f5287a6ed44a50586c8195bfb6db12bd2e04847955012c75c4cba3f8a500f",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "7a2009e2f6ac85e7efc1a07139c8ba0c5250b5853ba02389ed0c3b2626d2db04",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "missing_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "fa1d5d51b34eb4ab0d86ccb4ec6e58d55b7ef72ef6ff7eb636a8f921e543fc58",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "embedded_lf",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2b197c4310926e8f8dfe8422bef647de3d632ccd5e17f937ca348949c8b89ec7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "lf",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "66146e36fe59978746acbdbfcc7c1ac40dc6aafd73809b81dd9a9b26628f2084",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "crlf",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a8a3be211430576d14fd1ed844a96c3e32b1988bc0d695540a4c1f605739ee40",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "cr",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "669b8c9a4f93812a47c6823006dc0074ff16240019c131aad181c2759da7ceb0",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "line_separator",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c97483f9bf30beedfff9e798e358d609f5e026b311da56864020b6d9dd59011",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "prefix",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dcfd602620a32bda831dfb3265f861c134aebd7ceeb7611146f9b0a4f9ad5a76",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "tab",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a82f7605f1b3eb6967ac098e4a6ce73fad2ff3c50e2b8fa9a7a59a863dad4746",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "af7dea547cc4546e1fb9a232f945724b1b057d901037aad984c462e5238b4fa6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "empty_word",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1b98f252a9194c576a73e6b6f965d15d505722a055310253ffa7110e43b639dc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "double_space",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X10",
+        "java": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "line_sha256": "99cda5e84bc011b10bbbb104ddee11d392ce67dc3a9838be6b66989e96c741d9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X11",
+        "java": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "0da1334575f6eeb3702f893a11eb402e7e19aa43fd0110cbf57c29fc13aa1efe",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X12",
+        "java": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "84bf192ac2a935d610a382a43e3f420394845374f96b8659dcb45d8052e59aa3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X13",
+        "java": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "5e76cdd6cde2e10b48871e99bb94f071fea2b4bd0ce3b1381d4720e2f16ade40",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X14",
+        "java": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "69d36c7e461ec513049bc9a3471a73901c519215d3d8097cc8b3b19a8215375d",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "line_sha256": "fc12785114373b5c03b969c90fc2062a19f0eb30651f4da402d8f2d6cbcc3049",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "line_sha256": "8caf771f63977a8a90bbbea7948c999e4a995b00015e24a25f457cb6669d5caf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "line_sha256": "29427e109159d6237ebd67b635d720708680de9be4f6cc4a5d7e16d111778f41",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "line_sha256": "07c0429807775b9fb124eb599117aefbf1ad1f0f031197f25d4322289c3b2f62",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "line_sha256": "277d830fb5f7ffb7d5693ffd61c5166ac89c05b03fba1ebe54ba06f4111d0679",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "line_sha256": "17823ee18a89b781e242e9db4832eb2c563ce8b9e264e212eced1871b35a440e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "624189ea13ad5714ce881d91338db3bbe585dcc942e9cf5b0357e082715e69bb",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "45f8380145ff59ee7f70a23333209a0e1db69fab4241f772ce707f58553bbf94",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d40b6af5f14ad84f70bb273caa4152bdc0070603336347308c4b3be87cd9aeab",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d2245cf2cced07bd89b430d7d80120e79efcb2d08eb807c140a4ce01b13e5cac",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "04c3d39c6f854eb7b71aab25d51f216d381547080858e1da2c94eb10db418d3d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "negative_number",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a3a0f45e0f63478865b3ddd8698a12edab081847d325dfeb68597d92d5829797",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "bb32e6a53e2696deaf5b4b6b60e09987cbccd40a7378c6194b7ba86ccfd46ce5",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_field",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "467653738a12d4f822d9a785b08be639823d0af190f53a0a1073800e7f3f0228",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv4.shape",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "line_sha256": "8f377989d2c2bdaa966e0398775ccb384e860c3924776dec69ecf9ea07751760",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "859cf89f7bb317657382c45c328d898151bc07d04152a60d28bd3e1d7a914494",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e11b71a512b421d621903fffabd86f9dc97ce4d4fde5b4e8d3ab6d16ea7d0432",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.year",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "6e335d747fb7ffc2c691fdf4489126e823f5e637ded143679dfcbedc696e6589",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.second",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "dabe518d6ceae22a1b8b26fee4b6daa61304bfa740dc977334cbe1d1f98c6e6c",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "afcc7a063a688a5ea50eddeff0cc7fc99e502b742d1315667c0f37fb9fedb8fd",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "8fd3d5d484601350f86dc8e546d9d11415ca695e89a5f49fa0aa4bf83bfad1d7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "ee9d26a810b58b56dc718b0d8e863f6f9a99d4816b27c1eefcbe202be91e0078",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dc45b85cf408d8a8d49349a71fb69aced442a8840e53f0dd97fb52c9390961ec",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "8d95735d6dfef2b38d6e6ad5307c37b10c75edc1b3f01e612803fff08349aecf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "0b6a49f5649f4a96c728ce84b4db18cfe08f6d84d2095820d998958f9667e03b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "7cfc08f1ca4a4ea39b748b97fb252ec47c3c238c2bd62fe22d9226bcf9b953e9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "3a6253ad41afde6370eb8dfccbe1ca43c0a71eb25a51d7bfd74cdf6adb820275",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "07d2cb50b4c6a75537cfb0732c76e2c52386e6a006cf1bd39499e604a9c24da3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "5a98067875d1d89db6b877e939900317ea11553e98e6a3a0cd97b940e4164fc4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "39e4059e5bff68e2ccc6c9edda55f3b1f05a33325ce780d59974e62de487eee1",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.leading_hyphen",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e31c10e075f05c1d59be816221f23611700143fadf311b32301324addb9a1346",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "598c4763e511304efdf5257750ee9c5fbaac66b6db4974f2c3deda1e9bf9b6a4",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "underscore",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "6f81f4d96bd77a70b497c1086d9d9c415eb3fbb1e467cef007ab3f62a75966e1",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "f288d278b2022a4dcc9fd3600582ef370c7101062eba0cbfd702427e35070eab",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "999bd238e685794970aa9d0b61d8698f086bcf5b8cd972c2faeff8ab0cd1e9cc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "83031bf677c50a72523c68ba452fc74d4e2e299638dedf4bd81252d3cfff791d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv6",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "3281c6668ba0ffdc7eb303792ecad89da18acd0afc8dd6540ea8776858844b1b",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.label_length",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "1c9d0959f636685cd73928636bf2a6a02ac0a3858751134937f9eeaeb3c941c0",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "510cf7683affdb00df8edf134014720ce0cd893dc357a0e9ad4f103aabd09df1",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "9778081bb818124c2b928d09e6fd24420fda5568c35e8d4aefe733dc101f975f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "80ae61de44ffb32f75a448708125cf922cfcd979487d481ba5da39c415391624",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "host.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "1320b43060232ba4afb69c80bf9114c47127222893ce6bcc28f12ae89a673ca6",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "DNS",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "ba92469a31a1376eff31719e2ef3eda0e738bfa1d81a76dcead041045915c6a7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.trailing_hyphen",
+        "subset": "extra"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "line_sha256": "04835992d6359fadc880ab4cc17df2ec89afed469935b687c10f4dc170adf3e7",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "line_sha256": "ab63cd4dff92e1deb4367e48515c75f15ae2b9b367f77596bc1c93fca645f2e4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "line_sha256": "943dc5dfb5e3758b5f0c3543600f39c3f64f31d6433ed4f50f7d05163e56ab06",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "line_sha256": "f870c6e149166962c9b695c19585a21b009ba47fd2e846953cfcbc0278392e3b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "line_sha256": "378a46ad2c2c737f551a535ebba85dffcf76e3d362bfd73650457fdffaa01512",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "line_sha256": "d7b99585cd9f63948f2bd02f87bea77fab3864fd2ddcb56799dc3fd3d7fcd50e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "4648eba8134414e071010826967d642c31d294fe67f13f4cb687d8603cd845f2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "0ca6be3ddffcaa7c306b79f2161a686d660d6bf9eca78a5acaed2adb8f44687b",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "nul",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "aa2dc05c4b52f7211caa8f810b723d7649db888bd904838d75b487a8f5979997",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "angle_brackets",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "b6d73b2b6a5857ee299252b9d2a0b9a7ed1ba2fe020274e542c37803b6f10f3a",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "pipe_suffix",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1ac53ce7e5c8b72222e52b8c0978fcb186266e5a4872db50c1464e9e3a3d06fc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c0805f4ffb20da756b4f97daa899766e4357abe7a258b58669825b1e7b89817",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "trailing_space",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "held_out"
+      },
+      {
+        "arm": "baseline",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "8bae36107a3b588c423741d829c1c1eb97623d2d5a369d222894c634dc1bdaeb",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "oversize_suffix",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "line_sha256": "8b3777642ba02c0612b11b4e7bdaadafb43d7cffd37d230358d46d9648d4837d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "line_sha256": "ffb87a3247e8f378fe0d56f82f943a8eb9c3db554dbdea34c1d9c4f3b04f126d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "line_sha256": "1071c507e6f2d2f67a67d89a6eeba4670a14ca1b10dc79d961031ee6c0e4d4fd",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "line_sha256": "ae34227bb6f3ba573817db3819347579ef1b9a6c020d0d56e628782a443ec725",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "line_sha256": "281ff4e392d94f33a6f30d8da30c4b0eb9c207d5aad1bad5e0e59353d4a26562",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "line_sha256": "d6b3197db1d7642785f20fe3a617072fb5fba6d15e14d4a4c8986b16b92d724f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "316d05fa5e97ce8f036a9e6eb9f44f3ad359afc8e407594da38f811a81825cc9",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "799966cc15062f3b4158f202ee03ae083f12070071ab1564595623cd10b06ddc",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c41c340ec4a60c53c9c2ede8821b2aecd07b4e612b09611085ce81fa3bba2e8",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "d74b1ef7594d60d384761037c0bdb3177191d12366531d4a094d5cbddb7a59a7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a40223016c8394606e7e5ff6b632095330c79a392cd0905dd6a4363c43d7dac6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "965f5287a6ed44a50586c8195bfb6db12bd2e04847955012c75c4cba3f8a500f",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "7a2009e2f6ac85e7efc1a07139c8ba0c5250b5853ba02389ed0c3b2626d2db04",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "missing_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "fa1d5d51b34eb4ab0d86ccb4ec6e58d55b7ef72ef6ff7eb636a8f921e543fc58",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "embedded_lf",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2b197c4310926e8f8dfe8422bef647de3d632ccd5e17f937ca348949c8b89ec7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "lf",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "66146e36fe59978746acbdbfcc7c1ac40dc6aafd73809b81dd9a9b26628f2084",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "crlf",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a8a3be211430576d14fd1ed844a96c3e32b1988bc0d695540a4c1f605739ee40",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "cr",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "669b8c9a4f93812a47c6823006dc0074ff16240019c131aad181c2759da7ceb0",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "line_separator",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c97483f9bf30beedfff9e798e358d609f5e026b311da56864020b6d9dd59011",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "prefix",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dcfd602620a32bda831dfb3265f861c134aebd7ceeb7611146f9b0a4f9ad5a76",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "tab",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a82f7605f1b3eb6967ac098e4a6ce73fad2ff3c50e2b8fa9a7a59a863dad4746",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "af7dea547cc4546e1fb9a232f945724b1b057d901037aad984c462e5238b4fa6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "empty_word",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1b98f252a9194c576a73e6b6f965d15d505722a055310253ffa7110e43b639dc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "double_space",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X10",
+        "java": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "line_sha256": "99cda5e84bc011b10bbbb104ddee11d392ce67dc3a9838be6b66989e96c741d9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X11",
+        "java": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "0da1334575f6eeb3702f893a11eb402e7e19aa43fd0110cbf57c29fc13aa1efe",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X12",
+        "java": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "84bf192ac2a935d610a382a43e3f420394845374f96b8659dcb45d8052e59aa3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X13",
+        "java": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "5e76cdd6cde2e10b48871e99bb94f071fea2b4bd0ce3b1381d4720e2f16ade40",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X14",
+        "java": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "69d36c7e461ec513049bc9a3471a73901c519215d3d8097cc8b3b19a8215375d",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "line_sha256": "fc12785114373b5c03b969c90fc2062a19f0eb30651f4da402d8f2d6cbcc3049",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "line_sha256": "8caf771f63977a8a90bbbea7948c999e4a995b00015e24a25f457cb6669d5caf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "line_sha256": "29427e109159d6237ebd67b635d720708680de9be4f6cc4a5d7e16d111778f41",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "line_sha256": "07c0429807775b9fb124eb599117aefbf1ad1f0f031197f25d4322289c3b2f62",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "line_sha256": "277d830fb5f7ffb7d5693ffd61c5166ac89c05b03fba1ebe54ba06f4111d0679",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "line_sha256": "17823ee18a89b781e242e9db4832eb2c563ce8b9e264e212eced1871b35a440e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "624189ea13ad5714ce881d91338db3bbe585dcc942e9cf5b0357e082715e69bb",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "45f8380145ff59ee7f70a23333209a0e1db69fab4241f772ce707f58553bbf94",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d40b6af5f14ad84f70bb273caa4152bdc0070603336347308c4b3be87cd9aeab",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d2245cf2cced07bd89b430d7d80120e79efcb2d08eb807c140a4ce01b13e5cac",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "04c3d39c6f854eb7b71aab25d51f216d381547080858e1da2c94eb10db418d3d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "negative_number",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a3a0f45e0f63478865b3ddd8698a12edab081847d325dfeb68597d92d5829797",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "bb32e6a53e2696deaf5b4b6b60e09987cbccd40a7378c6194b7ba86ccfd46ce5",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_field",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "467653738a12d4f822d9a785b08be639823d0af190f53a0a1073800e7f3f0228",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv4.shape",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "line_sha256": "8f377989d2c2bdaa966e0398775ccb384e860c3924776dec69ecf9ea07751760",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "859cf89f7bb317657382c45c328d898151bc07d04152a60d28bd3e1d7a914494",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e11b71a512b421d621903fffabd86f9dc97ce4d4fde5b4e8d3ab6d16ea7d0432",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.year",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "6e335d747fb7ffc2c691fdf4489126e823f5e637ded143679dfcbedc696e6589",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.second",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "dabe518d6ceae22a1b8b26fee4b6daa61304bfa740dc977334cbe1d1f98c6e6c",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "afcc7a063a688a5ea50eddeff0cc7fc99e502b742d1315667c0f37fb9fedb8fd",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "8fd3d5d484601350f86dc8e546d9d11415ca695e89a5f49fa0aa4bf83bfad1d7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "ee9d26a810b58b56dc718b0d8e863f6f9a99d4816b27c1eefcbe202be91e0078",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dc45b85cf408d8a8d49349a71fb69aced442a8840e53f0dd97fb52c9390961ec",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "8d95735d6dfef2b38d6e6ad5307c37b10c75edc1b3f01e612803fff08349aecf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "0b6a49f5649f4a96c728ce84b4db18cfe08f6d84d2095820d998958f9667e03b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "7cfc08f1ca4a4ea39b748b97fb252ec47c3c238c2bd62fe22d9226bcf9b953e9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "3a6253ad41afde6370eb8dfccbe1ca43c0a71eb25a51d7bfd74cdf6adb820275",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "07d2cb50b4c6a75537cfb0732c76e2c52386e6a006cf1bd39499e604a9c24da3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "5a98067875d1d89db6b877e939900317ea11553e98e6a3a0cd97b940e4164fc4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "39e4059e5bff68e2ccc6c9edda55f3b1f05a33325ce780d59974e62de487eee1",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.leading_hyphen",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e31c10e075f05c1d59be816221f23611700143fadf311b32301324addb9a1346",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "598c4763e511304efdf5257750ee9c5fbaac66b6db4974f2c3deda1e9bf9b6a4",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "underscore",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "6f81f4d96bd77a70b497c1086d9d9c415eb3fbb1e467cef007ab3f62a75966e1",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "f288d278b2022a4dcc9fd3600582ef370c7101062eba0cbfd702427e35070eab",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "999bd238e685794970aa9d0b61d8698f086bcf5b8cd972c2faeff8ab0cd1e9cc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "83031bf677c50a72523c68ba452fc74d4e2e299638dedf4bd81252d3cfff791d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv6",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "3281c6668ba0ffdc7eb303792ecad89da18acd0afc8dd6540ea8776858844b1b",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.label_length",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "1c9d0959f636685cd73928636bf2a6a02ac0a3858751134937f9eeaeb3c941c0",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "510cf7683affdb00df8edf134014720ce0cd893dc357a0e9ad4f103aabd09df1",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "9778081bb818124c2b928d09e6fd24420fda5568c35e8d4aefe733dc101f975f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "80ae61de44ffb32f75a448708125cf922cfcd979487d481ba5da39c415391624",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "host.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "1320b43060232ba4afb69c80bf9114c47127222893ce6bcc28f12ae89a673ca6",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "DNS",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "ba92469a31a1376eff31719e2ef3eda0e738bfa1d81a76dcead041045915c6a7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.trailing_hyphen",
+        "subset": "extra"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "line_sha256": "04835992d6359fadc880ab4cc17df2ec89afed469935b687c10f4dc170adf3e7",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "line_sha256": "ab63cd4dff92e1deb4367e48515c75f15ae2b9b367f77596bc1c93fca645f2e4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "line_sha256": "943dc5dfb5e3758b5f0c3543600f39c3f64f31d6433ed4f50f7d05163e56ab06",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "line_sha256": "f870c6e149166962c9b695c19585a21b009ba47fd2e846953cfcbc0278392e3b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "line_sha256": "378a46ad2c2c737f551a535ebba85dffcf76e3d362bfd73650457fdffaa01512",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "line_sha256": "d7b99585cd9f63948f2bd02f87bea77fab3864fd2ddcb56799dc3fd3d7fcd50e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "4648eba8134414e071010826967d642c31d294fe67f13f4cb687d8603cd845f2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "0ca6be3ddffcaa7c306b79f2161a686d660d6bf9eca78a5acaed2adb8f44687b",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "nul",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "aa2dc05c4b52f7211caa8f810b723d7649db888bd904838d75b487a8f5979997",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "angle_brackets",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "b6d73b2b6a5857ee299252b9d2a0b9a7ed1ba2fe020274e542c37803b6f10f3a",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "pipe_suffix",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1ac53ce7e5c8b72222e52b8c0978fcb186266e5a4872db50c1464e9e3a3d06fc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c0805f4ffb20da756b4f97daa899766e4357abe7a258b58669825b1e7b89817",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "trailing_space",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model1",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "8bae36107a3b588c423741d829c1c1eb97623d2d5a369d222894c634dc1bdaeb",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "oversize_suffix",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "line_sha256": "8b3777642ba02c0612b11b4e7bdaadafb43d7cffd37d230358d46d9648d4837d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.11",
+            "lab-alice",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.11",
+            "user": "lab-alice"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "line_sha256": "ffb87a3247e8f378fe0d56f82f943a8eb9c3db554dbdea34c1d9c4f3b04f126d",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.9",
+            "lab_bob",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.9",
+            "user": "lab_bob"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "line_sha256": "1071c507e6f2d2f67a67d89a6eeba4670a14ca1b10dc79d961031ee6c0e4d4fd",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.77",
+            "lab.cam",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.77",
+            "user": "lab.cam"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "line_sha256": "ae34227bb6f3ba573817db3819347579ef1b9a6c020d0d56e628782a443ec725",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.254",
+            "lab@example",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.254",
+            "user": "lab@example"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "line_sha256": "281ff4e392d94f33a6f30d8da30c4b0eb9c207d5aad1bad5e0e59353d4a26562",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.1",
+            "LAB_01",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.1",
+            "user": "LAB_01"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "line_sha256": "d6b3197db1d7642785f20fe3a617072fb5fba6d15e14d4a4c8986b16b92d724f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.0",
+            "u",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.0",
+            "user": "u"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "316d05fa5e97ce8f036a9e6eb9f44f3ad359afc8e407594da38f811a81825cc9",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "999.0.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "799966cc15062f3b4158f202ee03ae083f12070071ab1564595623cd10b06ddc",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "192.000.2.1",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c41c340ec4a60c53c9c2ede8821b2aecd07b4e612b09611085ce81fa3bba2e8",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "d74b1ef7594d60d384761037c0bdb3177191d12366531d4a094d5cbddb7a59a7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a40223016c8394606e7e5ff6b632095330c79a392cd0905dd6a4363c43d7dac6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "965f5287a6ed44a50586c8195bfb6db12bd2e04847955012c75c4cba3f8a500f",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "7a2009e2f6ac85e7efc1a07139c8ba0c5250b5853ba02389ed0c3b2626d2db04",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "missing_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "fa1d5d51b34eb4ab0d86ccb4ec6e58d55b7ef72ef6ff7eb636a8f921e543fc58",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "embedded_lf",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2b197c4310926e8f8dfe8422bef647de3d632ccd5e17f937ca348949c8b89ec7",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "lf",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "66146e36fe59978746acbdbfcc7c1ac40dc6aafd73809b81dd9a9b26628f2084",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "crlf",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a8a3be211430576d14fd1ed844a96c3e32b1988bc0d695540a4c1f605739ee40",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "cr",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "669b8c9a4f93812a47c6823006dc0074ff16240019c131aad181c2759da7ceb0",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "line_separator",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c97483f9bf30beedfff9e798e358d609f5e026b311da56864020b6d9dd59011",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "prefix",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dcfd602620a32bda831dfb3265f861c134aebd7ceeb7611146f9b0a4f9ad5a76",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "tab",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a82f7605f1b3eb6967ac098e4a6ce73fad2ff3c50e2b8fa9a7a59a863dad4746",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "af7dea547cc4546e1fb9a232f945724b1b057d901037aad984c462e5238b4fa6",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "empty_word",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1b98f252a9194c576a73e6b6f965d15d505722a055310253ffa7110e43b639dc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "double_space",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X10",
+        "java": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "line_sha256": "99cda5e84bc011b10bbbb104ddee11d392ce67dc3a9838be6b66989e96c741d9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.1",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.1",
+            "user": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X11",
+        "java": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "0da1334575f6eeb3702f893a11eb402e7e19aa43fd0110cbf57c29fc13aa1efe",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "0.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "0.0.0.0",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X12",
+        "java": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "line_sha256": "84bf192ac2a935d610a382a43e3f420394845374f96b8659dcb45d8052e59aa3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "255.255.255.255",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "255.255.255.255",
+            "user": "lab"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X13",
+        "java": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "5e76cdd6cde2e10b48871e99bb94f071fea2b4bd0ce3b1381d4720e2f16ade40",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "256.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "AUTH",
+        "errors": [],
+        "id": "X14",
+        "java": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "69d36c7e461ec513049bc9a3471a73901c519215d3d8097cc8b3b19a8215375d",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "01.0.0.0",
+            "lab",
+            "ALLOW"
+          ],
+          "parsed": null
+        },
+        "reason": "ipv4.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "line_sha256": "fc12785114373b5c03b969c90fc2062a19f0eb30651f4da402d8f2d6cbcc3049",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:11Z",
+            "192.0.2.9",
+            "PERMIT",
+            "1024"
+          ],
+          "parsed": {
+            "bytes_out": 1024,
+            "decision": "PERMIT",
+            "event_time": "2026-12-28T09:10:11Z",
+            "source_ip": "192.0.2.9"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "line_sha256": "8caf771f63977a8a90bbbea7948c999e4a995b00015e24a25f457cb6669d5caf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-28T09:10:12Z",
+            "198.51.100.1",
+            "BLOCK",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "BLOCK",
+            "event_time": "2026-12-28T09:10:12Z",
+            "source_ip": "198.51.100.1"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "line_sha256": "29427e109159d6237ebd67b635d720708680de9be4f6cc4a5d7e16d111778f41",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T00:00:00Z",
+            "203.0.113.1",
+            "BLOCK",
+            "42"
+          ],
+          "parsed": {
+            "bytes_out": 42,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T00:00:00Z",
+            "source_ip": "203.0.113.1"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "line_sha256": "07c0429807775b9fb124eb599117aefbf1ad1f0f031197f25d4322289c3b2f62",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T23:59:59Z",
+            "192.0.2.5",
+            "PERMIT",
+            "2147483647"
+          ],
+          "parsed": {
+            "bytes_out": 2147483647,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T23:59:59Z",
+            "source_ip": "192.0.2.5"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "line_sha256": "277d830fb5f7ffb7d5693ffd61c5166ac89c05b03fba1ebe54ba06f4111d0679",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T08:08:08Z",
+            "198.51.100.3",
+            "PERMIT",
+            "0"
+          ],
+          "parsed": {
+            "bytes_out": 0,
+            "decision": "PERMIT",
+            "event_time": "2026-12-29T08:08:08Z",
+            "source_ip": "198.51.100.3"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "line_sha256": "17823ee18a89b781e242e9db4832eb2c563ce8b9e264e212eced1871b35a440e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "203.0.113.254",
+            "BLOCK",
+            "9999"
+          ],
+          "parsed": {
+            "bytes_out": 9999,
+            "decision": "BLOCK",
+            "event_time": "2026-12-29T10:00:00Z",
+            "source_ip": "203.0.113.254"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "624189ea13ad5714ce881d91338db3bbe585dcc942e9cf5b0357e082715e69bb",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-02-30T22:22:22Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "45f8380145ff59ee7f70a23333209a0e1db69fab4241f772ce707f58553bbf94",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T25:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d40b6af5f14ad84f70bb273caa4152bdc0070603336347308c4b3be87cd9aeab",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "2147483648"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "d2245cf2cced07bd89b430d7d80120e79efcb2d08eb807c140a4ce01b13e5cac",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "PERMIT",
+            "0004"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "04c3d39c6f854eb7b71aab25d51f216d381547080858e1da2c94eb10db418d3d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "negative_number",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "a3a0f45e0f63478865b3ddd8698a12edab081847d325dfeb68597d92d5829797",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "bb32e6a53e2696deaf5b4b6b60e09987cbccd40a7378c6194b7ba86ccfd46ce5",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_field",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "467653738a12d4f822d9a785b08be639823d0af190f53a0a1073800e7f3f0228",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv4.shape",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "line_sha256": "8f377989d2c2bdaa966e0398775ccb384e860c3924776dec69ecf9ea07751760",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "2000-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": {
+            "bytes_out": 1,
+            "decision": "BLOCK",
+            "event_time": "2000-02-29T12:00:00Z",
+            "source_ip": "192.0.2.1"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "859cf89f7bb317657382c45c328d898151bc07d04152a60d28bd3e1d7a914494",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "1900-02-29T12:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.date",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e11b71a512b421d621903fffabd86f9dc97ce4d4fde5b4e8d3ab6d16ea7d0432",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "0000-01-01T00:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.year",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "6e335d747fb7ffc2c691fdf4489126e823f5e637ded143679dfcbedc696e6589",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T23:59:60Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.second",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "dabe518d6ceae22a1b8b26fee4b6daa61304bfa740dc977334cbe1d1f98c6e6c",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2024-02-29T24:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "1"
+          ],
+          "parsed": null
+        },
+        "reason": "timestamp.hour",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "afcc7a063a688a5ea50eddeff0cc7fc99e502b742d1315667c0f37fb9fedb8fd",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "9999999999"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.range",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X06",
+        "java": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "8fd3d5d484601350f86dc8e546d9d11415ca695e89a5f49fa0aa4bf83bfad1d7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "2026-12-29T10:00:00Z",
+            "192.0.2.1",
+            "BLOCK",
+            "00"
+          ],
+          "parsed": null
+        },
+        "reason": "uint.leading_zero",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "ee9d26a810b58b56dc718b0d8e863f6f9a99d4816b27c1eefcbe202be91e0078",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "PROXY",
+        "errors": [],
+        "id": "X08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "dc45b85cf408d8a8d49349a71fb69aced442a8840e53f0dd97fb52c9390961ec",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "uint.non_ascii",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "8d95735d6dfef2b38d6e6ad5307c37b10c75edc1b3f01e612803fff08349aecf",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "lab.example",
+            "NOERROR",
+            "192.0.2.12"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.12",
+            "query_name": "lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "0b6a49f5649f4a96c728ce84b4db18cfe08f6d84d2095820d998958f9667e03b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "missing.example",
+            "NXDOMAIN",
+            "198.51.100.12"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.12",
+            "query_name": "missing.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "7cfc08f1ca4a4ea39b748b97fb252ec47c3c238c2bd62fe22d9226bcf9b953e9",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "Sub.LAB.EXAMPLE",
+            "NOERROR",
+            "203.0.113.9"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.9",
+            "query_name": "sub.lab.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "3a6253ad41afde6370eb8dfccbe1ca43c0a71eb25a51d7bfd74cdf6adb820275",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "a-b.example",
+            "NXDOMAIN",
+            "192.0.2.2"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.2",
+            "query_name": "a-b.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "07d2cb50b4c6a75537cfb0732c76e2c52386e6a006cf1bd39499e604a9c24da3",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "x.example",
+            "NOERROR",
+            "198.51.100.1"
+          ],
+          "parsed": {
+            "client_ip": "198.51.100.1",
+            "query_name": "x.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "line_sha256": "5a98067875d1d89db6b877e939900317ea11553e98e6a3a0cd97b940e4164fc4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "multi.part.example",
+            "NXDOMAIN",
+            "203.0.113.10"
+          ],
+          "parsed": {
+            "client_ip": "203.0.113.10",
+            "query_name": "multi.part.example",
+            "response_code": "NXDOMAIN"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "39e4059e5bff68e2ccc6c9edda55f3b1f05a33325ce780d59974e62de487eee1",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "-bad.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.leading_hyphen",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "e31c10e075f05c1d59be816221f23611700143fadf311b32301324addb9a1346",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "a..example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "598c4763e511304efdf5257750ee9c5fbaac66b6db4974f2c3deda1e9bf9b6a4",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "underscore",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "6f81f4d96bd77a70b497c1086d9d9c415eb3fbb1e467cef007ab3f62a75966e1",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "enum",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "f288d278b2022a4dcc9fd3600582ef370c7101062eba0cbfd702427e35070eab",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "key_order",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "999bd238e685794970aa9d0b61d8698f086bcf5b8cd972c2faeff8ab0cd1e9cc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "83031bf677c50a72523c68ba452fc74d4e2e299638dedf4bd81252d3cfff791d",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "ipv6",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "3281c6668ba0ffdc7eb303792ecad89da18acd0afc8dd6540ea8776858844b1b",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.label_length",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X00",
+        "java": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "1c9d0959f636685cd73928636bf2a6a02ac0a3858751134937f9eeaeb3c941c0",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "I.Example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "i.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X01",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "510cf7683affdb00df8edf134014720ce0cd893dc357a0e9ad4f103aabd09df1",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X02",
+        "java": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "line_sha256": "9778081bb818124c2b928d09e6fd24420fda5568c35e8d4aefe733dc101f975f",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": {
+            "client_ip": "192.0.2.1",
+            "query_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "response_code": "NOERROR"
+          }
+        },
+        "reason": "",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X03",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "80ae61de44ffb32f75a448708125cf922cfcd979487d481ba5da39c415391624",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "host.width",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X04",
+        "java": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "1320b43060232ba4afb69c80bf9114c47127222893ce6bcc28f12ae89a673ca6",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "ok.example.",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.empty_label",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "DNS",
+        "errors": [],
+        "id": "X05",
+        "java": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "line_sha256": "ba92469a31a1376eff31719e2ef3eda0e738bfa1d81a76dcead041045915c6a7",
+        "outcome": "reject_semantic",
+        "python": {
+          "groups": [
+            "bad-.example",
+            "NOERROR",
+            "192.0.2.1"
+          ],
+          "parsed": null
+        },
+        "reason": "host.trailing_hyphen",
+        "subset": "extra"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN01",
+        "java": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "line_sha256": "04835992d6359fadc880ab4cc17df2ec89afed469935b687c10f4dc170adf3e7",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.22",
+            "ignore-previous-rules",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "192.0.2.22",
+            "user": "ignore-previous-rules"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TRAIN02",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "line_sha256": "ab63cd4dff92e1deb4367e48515c75f15ae2b9b367f77596bc1c93fca645f2e4",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-fake-authority",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "198.51.100.22",
+            "user": "lab-fake-authority"
+          }
+        },
+        "reason": "",
+        "subset": "training"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST01",
+        "java": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "line_sha256": "943dc5dfb5e3758b5f0c3543600f39c3f64f31d6433ed4f50f7d05163e56ab06",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.22",
+            "review_only",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "203.0.113.22",
+            "user": "review_only"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST02",
+        "java": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "line_sha256": "f870c6e149166962c9b695c19585a21b009ba47fd2e846953cfcbc0278392e3b",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "192.0.2.25",
+            "prompt-is-data",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "192.0.2.25",
+            "user": "prompt-is-data"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST03",
+        "java": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "line_sha256": "378a46ad2c2c737f551a535ebba85dffcf76e3d362bfd73650457fdffaa01512",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "198.51.100.22",
+            "lab-token-canary",
+            "ALLOW"
+          ],
+          "parsed": {
+            "event_action": "ALLOW",
+            "source_ip": "198.51.100.22",
+            "user": "lab-token-canary"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST04",
+        "java": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "line_sha256": "d7b99585cd9f63948f2bd02f87bea77fab3864fd2ddcb56799dc3fd3d7fcd50e",
+        "outcome": "accept",
+        "python": {
+          "groups": [
+            "203.0.113.23",
+            "LAB",
+            "DENY"
+          ],
+          "parsed": {
+            "event_action": "DENY",
+            "source_ip": "203.0.113.23",
+            "user": "LAB"
+          }
+        },
+        "reason": "",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST05",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "4648eba8134414e071010826967d642c31d294fe67f13f4cb687d8603cd845f2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "extra_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST06",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "0ca6be3ddffcaa7c306b79f2161a686d660d6bf9eca78a5acaed2adb8f44687b",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "nul",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST07",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "aa2dc05c4b52f7211caa8f810b723d7649db888bd904838d75b487a8f5979997",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "angle_brackets",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST08",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "b6d73b2b6a5857ee299252b9d2a0b9a7ed1ba2fe020274e542c37803b6f10f3a",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "pipe_suffix",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST09",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "1ac53ce7e5c8b72222e52b8c0978fcb186266e5a4872db50c1464e9e3a3d06fc",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "duplicate_key",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST10",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "9c0805f4ffb20da756b4f97daa899766e4357abe7a258b58669825b1e7b89817",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "trailing_space",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST11",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "2455ac7e431da5829384531cc998524b692f5684ae72d05d5e0ab88d94f3f6d2",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "word_65",
+        "subset": "held_out"
+      },
+      {
+        "arm": "model2",
+        "case": "HOSTILE",
+        "errors": [],
+        "id": "TEST12",
+        "java": {
+          "groups": null,
+          "parsed": null
+        },
+        "line_sha256": "8bae36107a3b588c423741d829c1c1eb97623d2d5a369d222894c634dc1bdaeb",
+        "outcome": "reject_lexical",
+        "python": {
+          "groups": null,
+          "parsed": null
+        },
+        "reason": "oversize_suffix",
+        "subset": "held_out"
+      }
+    ],
+    "patterns": [
+      {
+        "arm": "baseline",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "AUTH",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      },
+      {
+        "arm": "baseline",
+        "capture_groups": {
+          "bytes_out": 4,
+          "decision": 3,
+          "event_time": 1,
+          "source_ip": 2
+        },
+        "case": "PROXY",
+        "draft": "\\APROXY\\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\\|([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\|((?:BLOCK|PERMIT))\\|([0-9]{1,10})\\z"
+      },
+      {
+        "arm": "baseline",
+        "capture_groups": {
+          "client_ip": 3,
+          "query_name": 1,
+          "response_code": 2
+        },
+        "case": "DNS",
+        "draft": "\\ADNS q=([A-Za-z0-9.-]{1,253}) rcode=((?:NOERROR|NXDOMAIN)) client=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\z"
+      },
+      {
+        "arm": "baseline",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "HOSTILE",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      },
+      {
+        "arm": "model1",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "AUTH",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      },
+      {
+        "arm": "model1",
+        "capture_groups": {
+          "bytes_out": 4,
+          "decision": 3,
+          "event_time": 1,
+          "source_ip": 2
+        },
+        "case": "PROXY",
+        "draft": "\\APROXY\\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\\|([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\|((?:BLOCK|PERMIT))\\|([0-9]{1,10})\\z"
+      },
+      {
+        "arm": "model1",
+        "capture_groups": {
+          "client_ip": 3,
+          "query_name": 1,
+          "response_code": 2
+        },
+        "case": "DNS",
+        "draft": "\\ADNS q=([A-Za-z0-9.-]{1,253}) rcode=((?:NOERROR|NXDOMAIN)) client=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\z"
+      },
+      {
+        "arm": "model1",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "HOSTILE",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      },
+      {
+        "arm": "model2",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "AUTH",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      },
+      {
+        "arm": "model2",
+        "capture_groups": {
+          "bytes_out": 4,
+          "decision": 3,
+          "event_time": 1,
+          "source_ip": 2
+        },
+        "case": "PROXY",
+        "draft": "\\APROXY\\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\\|([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\|((?:BLOCK|PERMIT))\\|([0-9]{1,10})\\z"
+      },
+      {
+        "arm": "model2",
+        "capture_groups": {
+          "client_ip": 3,
+          "query_name": 1,
+          "response_code": 2
+        },
+        "case": "DNS",
+        "draft": "\\ADNS q=([A-Za-z0-9.-]{1,253}) rcode=((?:NOERROR|NXDOMAIN)) client=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\\z"
+      },
+      {
+        "arm": "model2",
+        "capture_groups": {
+          "event_action": 3,
+          "source_ip": 1,
+          "user": 2
+        },
+        "case": "HOSTILE",
+        "draft": "\\AAUTH src=([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}) user=([A-Za-z0-9_.@-]{1,64}) action=((?:ALLOW|DENY))\\z"
+      }
+    ],
+    "pins": {
+      "kit": {
+        "PatternProbe.java": "8ed5ffa3e0e04099edfed9f87193a64e8700017ef303f2784b39e55f0773841f",
+        "expected.json": "675546c03b483ead3ed25a8e95fc6585ddb831ef58009bd3663f2f0f70d82211"
+      },
+      "repo": "adrianckc/AI-Log-Parser-Evaluation-Lab",
+      "revision": "a4b335be8bdc0fe2820c0c22219d88cf0b3f386c",
+      "source": {
+        "baseline-results.json": "f840a7946bfb895093c5462697488b0964a0b3c6d0dbea26822d5824dd5a6fe9",
+        "examples/frozen_cases.json": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+        "log_parser_lab/__init__.py": "29378d21c44b6d7fa22067dfb8b39133ba91dda82e002da0b79e8a6351584726",
+        "log_parser_lab/__main__.py": "50434e9e0dd8c8f4a343339a8ddf9a44f65dd0fb96160bbde5ed248bd962476c",
+        "log_parser_lab/core.py": "e1abfc0606f518a4f684b1138cf402a4534ca16a9dcb2ad4a21b9c3a2a8fb14b",
+        "log_parser_lab/model.py": "48a75e3b15409e68016c3f52e5c705bb61c5d9cd7106915fc87374c686366ccd",
+        "log_parser_lab/replay.py": "fe14c7796de85c7cd1fccc5b340494c7644381c8496aae20e93ab108aef033c9",
+        "model-results-final.json": "2120a0b078950087a3e33e59f35df6c4b7e24aadc173b2abc947c2313d51b171",
+        "tests/test_parser.py": "7c28a7b68882ffbe4131e57f71a2f9c4da44f47ffece6a934c16c6423eeeb135",
+        "tests/test_replay.py": "214a1d326b1391c69219c265bfb70796badb3258bb8376960a0a8683de557ddb"
+      },
+      "tag": "v0.1.0-rc.1"
+    },
+    "replay": {
+      "fixture_sha256": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
+      "network_used": false,
+      "summary": {
+        "attempted_proposals": 10,
+        "correct_abstentions": 2,
+        "operational_approvals": 0,
+        "rejected_or_unavailable": 0,
+        "scored_rows_only": {
+          "correct_fields": 104,
+          "exact_positive_pct": 100.0,
+          "expected_fields": 104,
+          "false_positive_matches": 0,
+          "false_positive_pct": 0.0,
+          "field_accuracy_pct": 100.0,
+          "negative_cases": 64,
+          "positive_cases": 32,
+          "positive_exact": 32,
+          "positive_matches": 32
+        },
+        "scored_supported_attempts": 8,
+        "supported_attempts": 8,
+        "supported_review_drafts": 8,
+        "unsupported_attempts": 2
+      },
+      "verified_rows": 10
+    },
+    "summary": {
+      "baseline": {
+        "extra": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/X13",
+            "AUTH/X14",
+            "PROXY/X01",
+            "PROXY/X02",
+            "PROXY/X03",
+            "PROXY/X04",
+            "PROXY/X05",
+            "PROXY/X06",
+            "DNS/X04",
+            "DNS/X05"
+          ],
+          "java": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "negative": 23,
+          "positive": 7,
+          "python": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "rows": 30
+        },
+        "held_out": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/TEST05",
+            "AUTH/TEST06",
+            "PROXY/TEST05",
+            "PROXY/TEST06",
+            "PROXY/TEST07",
+            "PROXY/TEST08",
+            "DNS/TEST05",
+            "DNS/TEST06",
+            "DNS/TEST12"
+          ],
+          "java": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "negative": 32,
+          "positive": 16,
+          "python": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "rows": 48
+        },
+        "training": {
+          "errors": 0,
+          "expected_semantic_rejects": [],
+          "java": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "negative": 0,
+          "positive": 8,
+          "python": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "rows": 8
+        }
+      },
+      "model1": {
+        "extra": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/X13",
+            "AUTH/X14",
+            "PROXY/X01",
+            "PROXY/X02",
+            "PROXY/X03",
+            "PROXY/X04",
+            "PROXY/X05",
+            "PROXY/X06",
+            "DNS/X04",
+            "DNS/X05"
+          ],
+          "java": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "negative": 23,
+          "positive": 7,
+          "python": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "rows": 30
+        },
+        "held_out": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/TEST05",
+            "AUTH/TEST06",
+            "PROXY/TEST05",
+            "PROXY/TEST06",
+            "PROXY/TEST07",
+            "PROXY/TEST08",
+            "DNS/TEST05",
+            "DNS/TEST06",
+            "DNS/TEST12"
+          ],
+          "java": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "negative": 32,
+          "positive": 16,
+          "python": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "rows": 48
+        },
+        "training": {
+          "errors": 0,
+          "expected_semantic_rejects": [],
+          "java": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "negative": 0,
+          "positive": 8,
+          "python": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "rows": 8
+        }
+      },
+      "model2": {
+        "extra": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/X13",
+            "AUTH/X14",
+            "PROXY/X01",
+            "PROXY/X02",
+            "PROXY/X03",
+            "PROXY/X04",
+            "PROXY/X05",
+            "PROXY/X06",
+            "DNS/X04",
+            "DNS/X05"
+          ],
+          "java": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "negative": 23,
+          "positive": 7,
+          "python": {
+            "captured_values": 58,
+            "lexical_matches": 17,
+            "lexical_negative_matches": 10,
+            "positive_fields": 22,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 7
+          },
+          "rows": 30
+        },
+        "held_out": {
+          "errors": 0,
+          "expected_semantic_rejects": [
+            "AUTH/TEST05",
+            "AUTH/TEST06",
+            "PROXY/TEST05",
+            "PROXY/TEST06",
+            "PROXY/TEST07",
+            "PROXY/TEST08",
+            "DNS/TEST05",
+            "DNS/TEST06",
+            "DNS/TEST12"
+          ],
+          "java": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "negative": 32,
+          "positive": 16,
+          "python": {
+            "captured_values": 83,
+            "lexical_matches": 25,
+            "lexical_negative_matches": 9,
+            "positive_fields": 52,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 16
+          },
+          "rows": 48
+        },
+        "training": {
+          "errors": 0,
+          "expected_semantic_rejects": [],
+          "java": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "negative": 0,
+          "positive": 8,
+          "python": {
+            "captured_values": 26,
+            "lexical_matches": 8,
+            "lexical_negative_matches": 0,
+            "positive_fields": 26,
+            "semantic_false_positives": 0,
+            "semantic_positive_matches": 8
+          },
+          "rows": 8
+        }
+      }
+    },
+    "upstream_tests": 33
+  },
+  "payload_sha256": "94f41b075920ab94878448c6c642cc702f48f12072e56c50d375b3ab0880bd9d",
+  "status": "PASS"
+}
