@@ -1,0 +1,106 @@
+name: Publish verified rc.2 candidate
+on:
+  push:
+    branches: ['release/v0.1.0-rc.2']
+permissions: {}
+concurrency: publish-rc2
+jobs:
+  report:
+    if: github.repository == 'adrianckc/AI-Log-Parser-Evaluation-Lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5e3ff616137fa889cc26bd971906872eb3898f53
+          persist-credentials: false
+      - name: Check offline report at three viewport sizes in Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install --disable-pip-version-check playwright==1.55.0
+          sed "s|executable_path=r'.*',headless=True|executable_path='$(command -v google-chrome)',headless=True|" tests/browser_smoke.py > "$RUNNER_TEMP/smoke.py"
+          "$RUNNER_TEMP/browser/bin/python" "$RUNNER_TEMP/smoke.py"
+  publish:
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5e3ff616137fa889cc26bd971906872eb3898f53
+          persist-credentials: false
+      - name: Verify main and both CI runs, publish pre-release and check downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: adrianckc/AI-Log-Parser-Evaluation-Lab
+          TARGET: 5e3ff616137fa889cc26bd971906872eb3898f53
+          TAG: v0.1.0-rc.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          api="repos/$GITHUB_REPOSITORY"
+          for id in 52929683672 52929683653; do
+            test "$(gh api "$api/actions/runs/$id" --jq '[.head_sha,.head_branch,.event,.conclusion]|join(" ")')" = "$TARGET main push success"
+          done
+
+          cd "$GITHUB_WORKSPACE"
+          proof="$RUNNER_TEMP/proof"
+          gh run download 52929683653 --dir "$proof"
+          python3 -I -B validation/jvm/check.py --pair "$proof"/jvm-parity-*/result-replay.json
+          for system in Linux Windows; do
+            work="$RUNNER_TEMP/$system"
+            mkdir -p "$work/jvm-validation"
+            cp "$proof/jvm-parity-$system-1/"{result-replay,robustness}.json "$work/jvm-validation/"
+            RUNNER_TEMP="$work" RUNNER_OS="$system" GITHUB_SHA="$TARGET" python3 -I -B validation/robustness/check_artifacts.py
+          done
+
+          out="$RUNNER_TEMP/assets"
+          mkdir "$out"
+          base="AI-Log-Parser-Evaluation-Lab-$TAG"
+          git archive --format=zip --prefix="$base/" -o "$out/$base-source.zip" "$TARGET"
+          git show "$TARGET:review-report.html" > "$out/synthetic-report.html"
+          (cd "$proof" && zip -q "$out/jvm-evidence.zip" jvm-parity-{Windows,Linux}-1/{result-replay,robustness}.json)
+          cd "$out"
+          unzip -tq "$base-source.zip"
+          unzip -tq jvm-evidence.zip
+          sha256sum "$base-source.zip" jvm-evidence.zip synthetic-report.html > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Java Pattern and Python parser validation
+
+          [PR #1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/pull/1) adds a native JVM test harness, independent expectations and Windows and Linux launchers. This candidate also updates the package version and report wording. The original fixtures, parser rules and saved model responses are unchanged.
+
+          All six checks passed on [5e3ff61](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/commit/5e3ff616137fa889cc26bd971906872eb3898f53) on main.
+
+          - [Python 3.12 and 3.14 on Windows and Ubuntu](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929683672) — 33 tests in each of four jobs, plus offline replay and HTML generation.
+          - [Temurin 21 and Python 3.12 on Windows and Ubuntu](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52929683653) — 258 comparisons per platform across three passes, plus 12,309 robustness comparisons per platform with zero errors. Both runners produced identical canonical replay results.
+
+          ### Why semantic checks matter
+
+          In each held-out pass, both regex engines matched 25 of 48 rows, including nine invalid inputs. Separate semantic checks rejected all nine, leaving 16/16 exact positives and 0/32 false positives. These results cover synthetic fixtures only. QRadar DSM Editor and live SIEM integration remain untested.
+
+          ### Reproduction
+
+          See [validation results](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/5e3ff616137fa889cc26bd971906872eb3898f53/docs/VALIDATION.md) and [local instructions](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/blob/5e3ff616137fa889cc26bd971906872eb3898f53/validation/jvm/README.md). The evidence ZIP contains the original JSON reports for both systems. The HTML file summarizes the offline model evaluation. SHA256SUMS.txt covers the three custom downloads.
+          NOTES
+
+          test "$(gh api "$api/branches/main" --jq .commit.sha)" = "$TARGET"
+          test "$(gh api "$api/git/matching-refs/tags/$TAG" --jq 'length')" = 0
+          test "$(gh api "$api/releases" --jq '[.[]|select(.tag_name=="v0.1.0-rc.2")]|length')" = 0
+          gh release create "$TAG" --target "$TARGET" --prerelease --latest=false \
+            --title "$TAG - Java Pattern and Python parser validation" \
+            --notes-file "$RUNNER_TEMP/notes.md" "$base-source.zip" jvm-evidence.zip synthetic-report.html SHA256SUMS.txt
+          test "$(gh api "$api/commits/$TAG" --jq .sha)" = "$TARGET"
+          test "$(gh release view "$TAG" --json isDraft,isPrerelease,assets --jq '[.isDraft,.isPrerelease,(.assets|length)]|tostring')" = '[false,true,4]'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/download"
+          cd "$RUNNER_TEMP/download"
+          cmp "$out/SHA256SUMS.txt" SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
