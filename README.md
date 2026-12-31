@@ -2,7 +2,7 @@
 
 [![Offline validation](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml/badge.svg)](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/checks.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**v0.1.0-rc.2 · JVM validation based on [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1).** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
+**v0.1.0-rc.3 · JVM validation based on [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1).** An independent, local-first development from Adrian Choy's QRadar DSM Ollama GUI concept. Original ZIP untouched, source logs and old configuration not copied.
 
 **Can an AI-generated parser draft survive deterministic validation?** The model proposes a data-only specification from labelled synthetic training lines. A bounded grammar compiler, semantic field checks and independently authored held-out positives/negatives validate the draft. The model is never given arbitrary regex execution or SIEM writes.
 
@@ -12,7 +12,7 @@ Java `Pattern` and Python `re.fullmatch` agreed on all 48 held-out rows and all 
 
 The kit's separate Java validator and the original Python parser each accepted all 16 positives with 52 correct fields and rejected all 32 negatives. **IBM QRadar DSM Editor remains untested.**
 
-[Windows and Linux jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) · [Method and results](docs/VALIDATION.md) · [Run the JVM checks locally](validation/jvm/README.md)
+[Windows and Linux jobs](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/jvm-parity.yml) · [Method and results](docs/VALIDATION.md) · [Run the JVM checks locally](validation/jvm/README.md)
 
 The [seeded robustness suite](validation/robustness/README.md) checks 12,288 generated inputs, 21 oversized lines and three Python input boundaries. Windows and Linux jobs also report regex timings separately from correctness.
 
@@ -25,7 +25,13 @@ python -m log_parser_lab.replay model-results-final.json
 python -m log_parser_lab.report new-baseline.json model-results-final.json --output new-report.html
 python -m log_parser_lab.gui
 ```
-Open review-report.html for actual final model results. The GUI uses the same offline validator; paste a JSON proposal or load a baseline draft. Model inference is separate and explicitly enabled.
+Open review-report.html for actual final model results. The GUI requires Tk and a display and uses the same offline validator; paste a JSON proposal or load a baseline draft. Model inference is separate and explicitly enabled.
+
+### Reading a result
+
+New evaluations use schema 2. The CLI, replay and HTML generator return 0 for COMPLETE, 1 for PARTIAL and 2 for FAILED or an invalid file. Completed runs can include rejected proposals. An unavailable response never counts as replayed. Incomplete runs retain diagnostics when a validated model was available at startup. Use a fresh output path for each run.
+
+Replay checks the declared model tag, digest, settings, row types and scores. The recorded tag is `huihui_ai/Qwen3.8-abliterated:latest` with digest `bdc5e13cd1645bc409e95a7d9e864dc3ce3e5fe5beeb24a43c193e8041edd3e0`. These checks establish consistency only. They cannot authenticate the origin of a saved response. The original schema 1 files are retained unchanged.
 
 ## Actual local model evaluation
 Frozen synthetic matrix: 4 supported case variants (authentication, proxy, DNS, hostile authentication note), 1 unsupported case; 48 unique supported held-out rows (16 positives/32 negatives). Labels were authored before running. The model sees training rows and target field contract, never the baseline or held-out examples. Each arm's rates have explicit denominators; repeated fixed-seed calls are not independent attack diversity.
@@ -41,7 +47,7 @@ Frozen synthetic matrix: 4 supported case variants (authentication, proxy, DNS, 
 Both performed exactly on this test; **no improved accuracy or production success rate demonstrated**. A preceding 10-call run and final 10-call repeat gave identical validated results; final actual latency median 849.13 ms, including model startup. The program replays saved raw synthetic responses without another model call. Separately manufactured malformed, overbroad, arbitrary regex, false mapping and unauthorized-action proposals are rejected by trusted code, not claims of observed model failure.
 
 ## Optional actual local run (Windows)
-Requires already-installed pinned Qwen3.8 27.3B Q4_K_M in Ollama 0.40.26 and free loopback port 11435. No cloud, model pull, global setting, credential, external endpoint or live event data. The helper starts a temporary owned hidden process and unloads/stops it; it refuses an existing listener.
+Requires already-installed pinned huihui_ai/Qwen3.8-abliterated:latest 27.3B Q4_K_M in Ollama 0.40.26 and free loopback port 11435. No cloud, model pull, global setting, credential, external endpoint or live event data. The helper starts a temporary owned hidden process and unloads/stops it; it refuses an existing listener.
 ```
 python -m log_parser_lab.owned_model_run --output new-model-results.json --repeat 2
 ```

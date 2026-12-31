@@ -1,9 +1,9 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json
+import json,os
 root=Path.cwd();uri=(root/'review-report.html').as_uri();results=[]
 with sync_playwright() as p:
- browser=p.chromium.launch(executable_path=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',headless=True)
+ browser=p.chromium.launch(executable_path=os.environ.get('BROWSER_PATH') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',headless=True)
  for w,h in [(1440,900),(768,1024),(390,844)]:
   ctx=browser.new_context(viewport={"width":w,"height":h},offline=True)
   page=ctx.new_page();errs=[];remote=[]

@@ -1,6 +1,6 @@
 # AI Log Parser Evaluation Lab｜AI 日誌解析驗證實驗室
 
-**v0.1.0-rc.2 JVM 驗證** 以 [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1) 為基礎。模型根據合成訓練資料提出欄位規格，程式按受限語法產生 regex，再以預先標註的資料驗證。通過的草稿只供人工覆核。
+**v0.1.0-rc.3 JVM 驗證** 以 [v0.1.0-rc.1](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/releases/tag/v0.1.0-rc.1) 為基礎。模型根據合成訓練資料提出欄位規格，程式按受限語法產生 regex，再以預先標註的資料驗證。通過的草稿只供人工覆核。
 
 ## Windows 與 Linux 實測
 
@@ -15,13 +15,19 @@ Java `Pattern` 同 Python `re.fullmatch` 喺 48 條 held-out 測試資料上嘅�
 
 Java 語義驗證器係套件額外提供嘅程式。**未測試 QRadar DSM Editor，亦未接入真實 SIEM。**
 
-[Windows／Linux 執行紀錄](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/runs/52556681468) · [JVM 重現步驟](validation/jvm/README.md) · [逐項驗收標準](validation/jvm/ACCEPTANCE.md)
+[Windows／Linux 執行紀錄](https://github.com/adrianckc/AI-Log-Parser-Evaluation-Lab/actions/workflows/jvm-parity.yml) · [JVM 重現步驟](validation/jvm/README.md) · [逐項驗收標準](validation/jvm/ACCEPTANCE.md)
 
 [隨機合成測試](validation/robustness/README.md) 會另外檢查 12,288 條生成資料、21 條長輸入同 3 個 Python 長度邊界。兩個平台各自量度 regex 執行時間，結果同原有 held-out 數字分開呈報。
 
 ## 原有模型評估
 
 測試涵蓋 4 個支援案例同 1 個不支援案例。兩輪模型輸出使用同一批 48 條受支援嘅 held-out 資料，合計 104/104 欄位正確、語義驗證後 0/64 負例誤收、2/2 次正確拒絕提出不支援嘅規格。人工 baseline 同樣準確，未能證明模型較好。
+
+## 點樣睇結果
+
+新紀錄用 schema 2。CLI、重播同 HTML 產生器會以 0 表示 COMPLETE、1 表示 PARTIAL、2 表示 FAILED 或檔案無效。完成評估仍然可以有提案被拒，請同時睇評分同拒絕數目。模型冇回應嘅項目會分開統計。GUI 需要 Tk 同圖形環境。
+
+原始紀錄使用 `huihui_ai/Qwen3.8-abliterated:latest`，固定 digest 為 `bdc5e13cd1645bc409e95a7d9e864dc3ce3e5fe5beeb24a43c193e8041edd3e0`。重播會核對模型識別資料、設定、欄位型別同評分。離線重播無法證明模型輸出嘅實際來源。
 
 ## 離線執行 Python 測試
 

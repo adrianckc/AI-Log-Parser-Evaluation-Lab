@@ -1,21 +1,24 @@
 {
   "repo": "adrianckc/AI-Log-Parser-Evaluation-Lab",
-  "tag": "v0.1.0-rc.2",
+  "tag": "v0.1.0-rc.3",
   "source": {
-    "log_parser_lab/__init__.py": "ea05d7a28fac1a1343f00a233256440c57bf8e7fe5874f6af3f8ebd84bbe48f6",
-    "log_parser_lab/__main__.py": "4831897dc2a1cb0f5b7f618d1e1f65e6e6e4d9c817d8cb22c84fc97fb8d28397",
+    "log_parser_lab/__init__.py": "179c91d8c3b4525988ec56f351f4e90cf2758fa87c0c0d0c8b442887fc402a22",
+    "log_parser_lab/__main__.py": "a64c8fb438948a317c1d53a0783edcb35d06997bc7b58b342cb9ee24ef30c58a",
     "log_parser_lab/core.py": "e1abfc0606f518a4f684b1138cf402a4534ca16a9dcb2ad4a21b9c3a2a8fb14b",
     "log_parser_lab/model.py": "48a75e3b15409e68016c3f52e5c705bb61c5d9cd7106915fc87374c686366ccd",
-    "log_parser_lab/replay.py": "fe14c7796de85c7cd1fccc5b340494c7644381c8496aae20e93ab108aef033c9",
+    "log_parser_lab/replay.py": "be510a59e4fec15436ada34d6fdb0da21aec78bc5563fa94d6a783e0749309b0",
     "tests/test_parser.py": "7c28a7b68882ffbe4131e57f71a2f9c4da44f47ffece6a934c16c6423eeeb135",
     "tests/test_replay.py": "214a1d326b1391c69219c265bfb70796badb3258bb8376960a0a8683de557ddb",
     "model-results-final.json": "2120a0b078950087a3e33e59f35df6c4b7e24aadc173b2abc947c2313d51b171",
     "examples/frozen_cases.json": "856f10afad0b74f83b60aee52b46e25229e922309ce71c3c08af59fe50a432b2",
-    "baseline-results.json": "f840a7946bfb895093c5462697488b0964a0b3c6d0dbea26822d5824dd5a6fe9"
+    "baseline-results.json": "f840a7946bfb895093c5462697488b0964a0b3c6d0dbea26822d5824dd5a6fe9",
+    "log_parser_lab/report.py": "b1cbb04d2ac53f67f3d83cf38e3aed91a04b54d4ff2792a3b66cb051af755cc8",
+    "tests/test_evidence.py": "aa649fdc0f82999a3c8cb909366fee95351b573f05be7105c40d307f1d967895"
   },
   "kit": {
     "expected.json": "675546c03b483ead3ed25a8e95fc6585ddb831ef58009bd3663f2f0f70d82211",
     "PatternProbe.java": "8ed5ffa3e0e04099edfed9f87193a64e8700017ef303f2784b39e55f0773841f"
   },
-  "baseline_revision": "a4b335be8bdc0fe2820c0c22219d88cf0b3f386c"
+  "baseline_revision": "a4b335be8bdc0fe2820c0c22219d88cf0b3f386c",
+  "upstream_tests": 45
 }

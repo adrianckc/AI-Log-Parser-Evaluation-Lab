@@ -1,7 +1,7 @@
 name: JVM parser parity
 on:
   push:
-    branches: [validation/jvm-parity, main]
+    branches: [validation/jvm-parity, main, validation/rc3, validation/v0.1.0]
   pull_request:
     branches: [main]
 
@@ -34,6 +34,16 @@ jobs:
         run: python -I -B -W error validation/robustness/verify.py --out "${{ runner.temp }}/jvm-validation/robustness.json"
       - name: Check both reports against this commit and runner
         run: python -I -B validation/robustness/check_artifacts.py
+      - name: Verify an isolated ZIP, regenerated HTML, JVM replay and Tk GUI
+        run: python -I -B tests/archive_smoke.py
+      - name: Save the tested release archive
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tested-source-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/AI-Log-Parser-Evaluation-Lab-v*-source.zip
+          if-no-files-found: error
+          retention-days: 14
       - name: Save fresh synthetic results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
